@@ -129,17 +129,17 @@ function App() {
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ansh-patel-portfolio.vercel.app/" />
+        <meta property="og:url" content="https://anshpatel.cv/" />
         <meta property="og:title" content={currentMetadata.title} />
         <meta property="og:description" content={currentMetadata.description} />
-        <meta property="og:image" content="https://ansh-patel-portfolio.vercel.app/ansh.png" />
+        <meta property="og:image" content="https://anshpatel.cv/ansh.png" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://ansh-patel-portfolio.vercel.app/" />
+        <meta property="twitter:url" content="https://anshpatel.cv/" />
         <meta property="twitter:title" content={currentMetadata.title} />
         <meta property="twitter:description" content={currentMetadata.description} />
-        <meta property="twitter:image" content="https://ansh-patel-portfolio.vercel.app/ansh.png" />
+        <meta property="twitter:image" content="https://anshpatel.cv/ansh.png" />
       </Helmet>
 
       {showPreloader && (

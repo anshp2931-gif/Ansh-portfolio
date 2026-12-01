@@ -5,9 +5,10 @@ const distHtmlPath = resolve('dist', 'index.html');
 const html = readFileSync(distHtmlPath, 'utf-8');
 
 const prerenderedRoot = `<div id="root">
-      <main style="background:#030712;color:#f8fafc;font-family:Inter,system-ui,sans-serif;max-width:960px;margin:0 auto;padding:32px 20px;line-height:1.6;">
+      <div style="min-height:100vh;background:#000000;">
+      <main style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
         <header id="home">
-          <img src="https://anshpatel.cv/ansh.png" alt="Ansh Patel — Full Stack Developer &amp; AI Integrator" width="400" height="400" style="border-radius:16px;max-width:200px;height:auto;" />
+          <img src="https://anshpatel.cv/ansh.png" alt="Ansh Patel — Full Stack Developer &amp; AI Integrator" width="400" height="400" />
           <h1>Ansh Patel — Full Stack Developer &amp; AI Integrator</h1>
           <p>Portfolio of <strong>Ansh Patel</strong>, Full Stack (MERN) Developer, AI Integrator &amp; UI/UX Designer from Gandhinagar, Gujarat, India. B.Tech CSE student at Swami Narayan University and 3x Hackathon Winner.</p>
           <nav aria-label="Primary Links">
@@ -64,6 +65,7 @@ const prerenderedRoot = `<div id="root">
           <p>Connect with Ansh Patel on <a href="https://www.linkedin.com/in/ansh-patel-059b1b399/">LinkedIn</a> or explore open-source code on <a href="https://github.com/anshp2931-gif">GitHub</a>.</p>
         </section>
       </main>
+      </div>
     </div>`;
 
 if (!html.includes('<div id="root"></div>')) {

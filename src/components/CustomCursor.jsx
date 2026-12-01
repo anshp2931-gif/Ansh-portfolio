@@ -27,10 +27,11 @@ const CustomCursor = () => {
         const onPointerOver = (e) => {
             const el = e.target;
             if (!el) return;
-            const isLink = el.tagName === 'A' || el.tagName === 'BUTTON'
+            const isLink = Boolean(
+                el.tagName === 'A' || el.tagName === 'BUTTON'
                 || el.closest('a') || el.closest('button')
                 || el.closest('[role="button"]')
-                || window.getComputedStyle(el).cursor === 'pointer';
+            );
             if (hovering !== isLink) {
                 hovering = isLink;
                 if (dotRef.current) {

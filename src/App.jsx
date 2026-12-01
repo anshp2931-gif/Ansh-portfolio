@@ -34,8 +34,8 @@ const SectionFallback = () => (
 function App() {
   const location = useLocation();
   const lenis = useLenis();
-  const [showPreloader, setShowPreloader] = useState(true);
-  const [preloaderExiting, setPreloaderExiting] = useState(false);
+  const [showPreloader, setShowPreloader] = useState(false);
+  const [preloaderExiting, setPreloaderExiting] = useState(true);
   const { isOpen: isModalOpen, close: closeModal } = useHackathonWinnerModal(preloaderExiting);
 
   useEffect(() => {

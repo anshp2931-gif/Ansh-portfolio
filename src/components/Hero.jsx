@@ -1,208 +1,265 @@
-import { motion } from 'framer-motion';
+import React, { useEffect, useState, memo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
-import { ArrowRight, Send, Code2, Award, Star, Activity } from 'lucide-react';
-import { SiReact, SiNodedotjs, SiMongodb, SiExpress, SiTailwindcss, SiJavascript } from 'react-icons/si';
+import { Github, Linkedin, Mail, ArrowDown, Youtube } from 'lucide-react';
 
-const rightRailIcons = [
-    { name: 'React',        Icon: SiReact,       color: '#61DAFB' },
-    { name: 'Node.js',      Icon: SiNodedotjs,   color: '#5FA04E' },
-    { name: 'MongoDB',      Icon: SiMongodb,     color: '#47A248' },
-    { name: 'Express',      Icon: SiExpress,     color: '#E2E8F0' },
-    { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#38BDF8' },
-    { name: 'JavaScript',   Icon: SiJavascript,  color: '#F7DF1E' },
-];
+/* ── LeetCode SVG icon ────────────────────────────────────── */
+const Leetcode = ({ className }) => (
+    <svg role="img" aria-label="LeetCode" viewBox="0 0 24 24" fill="currentColor" className={className}>
+        <title>LeetCode</title>
+        <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.956-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.381 1.381 0 0 0 1.38 1.382H20.79a1.381 1.381 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
+    </svg>
+);
 
-const bottomTechStack = [
-    { name: 'React',        Icon: SiReact,       color: '#61DAFB' },
-    { name: 'Node.js',      Icon: SiNodedotjs,   color: '#5FA04E' },
-    { name: 'MongoDB',      Icon: SiMongodb,     color: '#47A248' },
-    { name: 'Tailwind CSS', Icon: SiExpress,     color: '#CBD5E1' },
-    { name: 'JavaScript',   Icon: SiJavascript,  color: '#F7DF1E' },
-];
+/* ── Scroll-progress bar ──────────────────────────────────── */
+const ScrollProgress = () => {
+    const [progress, setProgress] = useState(0);
+    useEffect(() => {
+        const onScroll = () => {
+            const totalH = document.body.scrollHeight - window.innerHeight;
+            setProgress(totalH > 0 ? (window.scrollY / totalH) * 100 : 0);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+    return (
+        <div
+            className="scroll-progress-bar"
+            style={{ width: `${progress}%` }}
+            aria-hidden="true"
+        />
+    );
+};
 
+/* ── Animated role text (morphing words) ─────────────────── */
+const roles = ['Full Stack Developer', 'UI/UX Designer', 'AI Integrator', 'Open Source Builder'];
+
+const RoleMorph = () => {
+    const [idx, setIdx] = useState(0);
+    useEffect(() => {
+        const t = setInterval(() => setIdx(p => (p + 1) % roles.length), 3200);
+        return () => clearInterval(t);
+    }, []);
+    return (
+        <span className="relative inline-block overflow-hidden" style={{ height: '1.2em', verticalAlign: 'bottom' }}>
+            <AnimatePresence mode="wait">
+                <motion.span
+                    key={idx}
+                    initial={{ y: '100%', opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: '-100%', opacity: 0 }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 text-gradient font-display"
+                    style={{ whiteSpace: 'nowrap' }}
+                >
+                    {roles[idx]}
+                </motion.span>
+            </AnimatePresence>
+        </span>
+    );
+};
+
+/* ── FloatingBadge ───────────────────────────────────────── */
+const FloatingBadge = ({ label, delay = 0, className = '' }) => (
+    <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay, duration: 0.6, ease: 'easeOut' }}
+        style={{ animationDelay: `${delay}s` }}
+        className={`badge-pill float-slow hidden lg:flex ${className}`}
+    >
+        <span className="w-1.5 h-1.5 rounded-full bg-plasma" />
+        {label}
+    </motion.div>
+);
+
+/* ── Stat counter ─────────────────────────────────────────── */
+const Stat = ({ value, label }) => (
+    <div className="flex flex-col items-center gap-1 px-6 first:pl-0 last:pr-0 border-r border-white/10 last:border-r-0">
+        <span className="metric-value text-3xl md:text-4xl">{value}</span>
+        <span className="text-secondary text-xs font-semibold uppercase tracking-widest">{label}</span>
+    </div>
+);
+
+/* ══════════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════════ */
 const Hero = () => {
     const lenis = useLenis();
-
-    const scrollToSection = (id) => {
-        const el = document.getElementById(id);
-        if (el) {
-            if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.0 });
-            else el.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+    const socials = [
+        { Icon: Github,   href: 'https://github.com/anshp2931-gif',                     label: 'GitHub' },
+        { Icon: Linkedin, href: 'https://www.linkedin.com/in/ansh-patel-059b1b399/',    label: 'LinkedIn' },
+        { Icon: Mail,     href: 'mailto:anshp2931@gmail.com',                           label: 'Email' },
+        { Icon: Leetcode, href: 'https://leetcode.com/u/anshp23/',                      label: 'Leetcode' },
+        { Icon: Youtube,  href: 'https://www.youtube.com/@anshpatel.23',                label: 'YouTube' },
+    ];
 
     return (
         <section
             id="home"
-            className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#090a0f] pt-20"
+            className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 md:px-10 lg:px-20"
         >
-            {/* Background Artwork (Right-aligned smoky orange eclipse + hoodie developer) */}
+            <ScrollProgress />
+
+            {/* Background orbs */}
+            <div className="hero-orb hero-orb-one" aria-hidden="true" />
+            <div className="hero-orb hero-orb-two" aria-hidden="true" />
+            <div className="hero-orb hero-orb-three" aria-hidden="true" />
+
+            {/* Giant ghost text */}
             <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-cover bg-right sm:bg-[position:72%_center] bg-no-repeat pointer-events-none"
-                style={{ backgroundImage: "url('/hero-bg.jpg')" }}
-            />
-            {/* Smooth left dark fade */}
-            <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-[#090a0f] via-[#090a0f]/80 sm:via-[#090a0f]/55 to-transparent pointer-events-none"
-            />
-            <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-transparent to-[#090a0f]/30 pointer-events-none"
-            />
-
-            {/* Subtle left decorative edge blobs + bottom-left orange glow arc matching reference */}
-            <div
-                aria-hidden="true"
-                className="hidden md:block absolute left-0 top-1/4 w-16 h-48 rounded-r-full bg-white/[0.03] border-r border-white/10 pointer-events-none"
-            />
-            <div
-                aria-hidden="true"
-                className="hidden md:block absolute left-0 top-[48%] w-12 h-36 rounded-r-full bg-white/[0.025] border-r border-white/10 pointer-events-none"
-            />
-            <div
-                aria-hidden="true"
-                className="absolute -left-24 bottom-8 w-64 h-64 rounded-full border border-orange-500/35 shadow-[0_0_60px_rgba(249,115,22,0.18)] pointer-events-none"
-            />
-
-            {/* Right Edge Vertical Floating Tech Stack Rail */}
-            <div className="hidden lg:flex flex-col items-center gap-5 absolute right-0 top-1/2 -translate-y-1/2 z-20 px-4 py-6 bg-[#0d0f16]/75 backdrop-blur-md border-l border-white/10">
-                {rightRailIcons.map(({ name, Icon, color }) => (
-                    <div key={name} title={name} className="hover:scale-125 transition-transform">
-                        <Icon className="w-5 h-5" style={{ color }} />
-                    </div>
-                ))}
-            </div>
-
-            {/* Main Left Content */}
-            <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 my-auto py-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, ease: 'easeOut' }}
-                    className="max-w-xl"
-                >
-                    {/* Status Pill */}
-                    <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-md mb-6">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                        <span className="text-xs font-medium text-slate-200">Available for opportunities</span>
-                        <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                    </div>
-
-                    {/* Hero Name: ANSH (bold italic) + Patel (orange script) */}
-                    <h1 className="flex flex-wrap items-baseline leading-none mb-4">
-                        <span className="font-display font-black italic uppercase tracking-tight text-white text-5xl sm:text-7xl lg:text-[5.25rem]">
-                            ANSH
-                        </span>
-                        <span
-                            className="text-orange-500 text-6xl sm:text-8xl lg:text-[6.25rem] -ml-1 sm:-ml-2 -rotate-2"
-                            style={{ fontFamily: "'Satisfy', cursive", lineHeight: 0.85 }}
-                        >
-                            Patel
-                        </span>
-                    </h1>
-
-                    {/* Role Subtitle + Thin Line */}
-                    <div className="flex items-center gap-4 mb-6">
-                        <span className="text-xs sm:text-sm font-medium tracking-[0.32em] uppercase text-slate-300 whitespace-nowrap">
-                            Full Stack Developer
-                        </span>
-                        <span className="h-px flex-1 max-w-[200px] bg-gradient-to-r from-white/50 to-transparent" />
-                    </div>
-
-                    {/* Tagline */}
-                    <p className="text-2xl sm:text-[1.9rem] font-bold text-white mb-3">
-                        Code. Build. <span className="italic font-normal text-orange-400">Innovate.</span>
-                    </p>
-
-                    {/* Bio */}
-                    <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-md mb-8">
-                        I'm a passionate developer who loves turning ideas into innovative digital experiences.
-                    </p>
-
-                    {/* CTA Buttons */}
-                    <div className="flex flex-wrap items-center gap-4 mb-10">
-                        <Link
-                            to="/projects"
-                            onClick={() => scrollToSection('projects')}
-                            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#f97316] hover:bg-orange-400 text-black font-semibold text-sm shadow-[0_0_28px_rgba(249,115,22,0.45)] hover:scale-105 transition-all"
-                        >
-                            <span>View My Projects</span>
-                            <ArrowRight className="w-4 h-4" />
-                        </Link>
-                        <Link
-                            to="/contact"
-                            onClick={() => scrollToSection('contact')}
-                            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.04] border border-white/25 hover:border-orange-500/60 hover:bg-white/10 text-white font-medium text-sm transition-all"
-                        >
-                            <span>Let's Connect</span>
-                            <Send className="w-4 h-4 text-slate-300" />
-                        </Link>
-                    </div>
-
-                    {/* Stats Row matching reference */}
-                    <div className="flex flex-wrap items-center gap-7 sm:gap-10">
-                        <div className="flex items-center gap-3">
-                            <Code2 className="w-6 h-6 text-orange-500 shrink-0" />
-                            <div>
-                                <div className="text-lg sm:text-xl font-bold text-white leading-tight">5+</div>
-                                <div className="text-xs text-slate-400">Projects Completed</div>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-3">
-                            <Award className="w-6 h-6 text-orange-500 shrink-0" />
-                            <div>
-                                <div className="text-lg sm:text-xl font-bold text-white leading-tight">1+</div>
-                                <div className="text-xs text-slate-400">Certificates</div>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-3">
-                            <Star className="w-6 h-6 text-orange-500 shrink-0" />
-                            <div>
-                                <div className="text-lg sm:text-xl font-bold text-white leading-tight">100%</div>
-                                <div className="text-xs text-slate-400">Dedication</div>
-                            </div>
-                        </div>
-                    </div>
-                </motion.div>
-            </div>
-
-            {/* Bottom-right Scroll Down Indicator */}
-            <button
-                onClick={() => scrollToSection('about')}
-                aria-label="Scroll Down"
-                className="hidden sm:flex flex-col items-center gap-2 absolute right-14 bottom-16 z-20 text-slate-300 hover:text-orange-400 transition-colors cursor-pointer"
+                className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
             >
-                <span className="text-[11px] font-medium tracking-wide">Scroll Down</span>
-                <div className="w-8 h-8 rounded-full border border-white/25 bg-black/40 flex items-center justify-center">
-                    <div className="w-3 h-5 rounded-full border border-white/60 flex items-start justify-center p-0.5">
-                        <motion.div
-                            animate={{ y: [0, 6, 0] }}
-                            transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-                            className="w-1 h-1.5 rounded-full bg-orange-400"
-                        />
-                    </div>
-                </div>
-            </button>
+                <span
+                    className="font-display text-stroke uppercase leading-none whitespace-nowrap"
+                    style={{ fontSize: 'clamp(4rem, 22vw, 22rem)', letterSpacing: '-0.05em', opacity: 0.05 }}
+                >
+                    ANSH
+                </span>
+            </div>
 
-            {/* Bottom Tech Stack Strip matching reference */}
-            <div className="relative z-10 w-full border-t border-white/10 bg-[#0b0c10]/90 backdrop-blur-md">
-                <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-3.5 flex flex-wrap items-center justify-between gap-4">
-                    <span className="text-xs sm:text-sm font-medium text-slate-400">
-                        Tech Stack :
-                    </span>
-                    <div className="flex flex-wrap items-center gap-5 sm:gap-8 divide-x divide-white/10">
-                        {bottomTechStack.map(({ name, Icon, color }) => (
-                            <div key={name} className="flex items-center gap-2 pl-5 first:pl-0 text-xs sm:text-sm font-medium text-slate-300">
-                                <Icon className="w-4 h-4" style={{ color }} />
-                                <span>{name}</span>
-                            </div>
-                        ))}
-                    </div>
+            {/* ── Main content center layout ─────────────────────────── */}
+            <div className="relative z-10 max-w-4xl mx-auto w-full flex justify-center">
+                <div className="flex flex-col items-center justify-center w-full">
+
+                    {/* ── Text Column ─────────────────── */}
+                    <motion.div
+                        initial="hidden"
+                        animate="visible"
+                        variants={{
+                            hidden: {},
+                            visible: { transition: { staggerChildren: 0.05, delayChildren: 0 } },
+                        }}
+                        className="flex flex-col items-center text-center"
+                    >
+
+                        {/* Name */}
+                        <motion.h1
+                            variants={{ hidden: { y: 40, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.7, ease: [0.22,1,0.36,1] } } }}
+                            className="font-display uppercase leading-none mb-4 mt-28 md:mt-40 lg:mt-48"
+                            style={{ fontSize: 'clamp(2.8rem, 12vw, 8rem)', letterSpacing: '-0.04em' }}
+                        >
+                            <span className="hero-name-gradient">Ansh</span>
+                            <br />
+                            <span className="hero-name-gradient">Patel</span>
+                        </motion.h1>
+
+                        {/* Morphing role */}
+                        <motion.div
+                            variants={{ hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.6 } } }}
+                            className="text-xl md:text-2xl lg:text-3xl font-bold mb-4 text-white/70"
+                            style={{ minHeight: '2em' }}
+                        >
+                            <RoleMorph />
+                        </motion.div>
+
+                        {/* Bio */}
+                        <motion.p
+                            variants={{ hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.6 } } }}
+                            className="text-secondary text-base md:text-lg leading-relaxed mb-8 max-w-xl"
+                        >
+                            I design and ship high-performance web experiences that feel cinematic,
+                            load fast, and leave a strong first impression.
+                        </motion.p>
+
+                        {/* Stats row */}
+                        <motion.div
+                            variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.8 } } }}
+                            className="flex items-center mb-10"
+                        >
+                            <Stat value="6+" label="Projects" />
+                            <Stat value="3"  label="Hackathons" />
+                            <Stat value="1yr" label="Experience" />
+                        </motion.div>
+
+                        {/* CTA buttons */}
+                        <motion.div
+                            variants={{ hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.6 } } }}
+                            className="flex flex-wrap items-center gap-3 mb-8 justify-center"
+                        >
+                            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+                                <Link
+                                    to="/contact"
+                                    onClick={() => {
+                                        const el = document.getElementById('contact');
+                                        if (el) {
+                                            if (lenis) lenis.scrollTo(el, { offset: -60, duration: 1.0 });
+                                            else el.scrollIntoView({ behavior: 'smooth' });
+                                        }
+                                    }}
+                                    className="btn-plasma"
+                                >
+                                    Get In Touch
+                                </Link>
+                            </motion.div>
+                            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+                                <Link
+                                    to="/projects"
+                                    onClick={() => {
+                                        const el = document.getElementById('projects');
+                                        if (el) {
+                                            if (lenis) lenis.scrollTo(el, { offset: -60, duration: 1.0 });
+                                            else el.scrollIntoView({ behavior: 'smooth' });
+                                        }
+                                    }}
+                                    className="btn-outline"
+                                >
+                                    View Projects
+                                </Link>
+                            </motion.div>
+                            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+                                <a
+                                    href="https://drive.google.com/file/d/1Bfx1FGKSZ4_r5c3B28ntVoY3y2s4gdTn/view?usp=sharing"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn-outline"
+                                >
+                                    Resume
+                                </a>
+                            </motion.div>
+                        </motion.div>
+
+                        {/* Social links */}
+                        <motion.div
+                            variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.8, delay: 0.1 } } }}
+                            className="flex items-center gap-3 flex-wrap justify-center mb-12 md:mb-20"
+                        >
+                            {socials.map(({ Icon, href, label }) => (
+                                <motion.a
+                                    key={label}
+                                    href={href}
+                                    target={label !== 'Email' ? '_blank' : undefined}
+                                    rel="noopener noreferrer"
+                                    aria-label={label}
+                                    className="p-3 rounded-full hero-social transition-all duration-300"
+                                    whileHover={{ scale: 1.15, rotate: 8 }}
+                                    whileTap={{ scale: 0.9 }}
+                                >
+                                    <Icon className="w-4 h-4 text-plasma" />
+                                </motion.a>
+                            ))}
+                        </motion.div>
+                    </motion.div>
                 </div>
             </div>
+
+            {/* Scroll cue */}
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 2 }}
+                className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+            >
+                <span className="text-xs tracking-[0.25em] uppercase text-secondary font-semibold">Scroll</span>
+                <motion.div
+                    animate={{ y: [0, 8, 0] }}
+                    transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
+                >
+                    <ArrowDown className="w-4 h-4 text-plasma opacity-70" />
+                </motion.div>
+            </motion.div>
         </section>
     );
 };

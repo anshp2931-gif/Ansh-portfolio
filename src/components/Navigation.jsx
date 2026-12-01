@@ -2,50 +2,79 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, memo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
-import { Menu, X, Home, Code2, Trophy, Folder, FolderKanban, Mail, Sun } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import logoImg from '../assets/logo.png';
 
 const navItems = [
-    { label: 'Home',         path: '/',             section: 'home',         Icon: Home },
-    { label: 'Skills',       path: '/skills',       section: 'skills',       Icon: Code2 },
-    { label: 'Certificates', path: '/certificates', section: 'certificates', Icon: Trophy },
-    { label: 'Projects',     path: '/projects',     section: 'projects',     Icon: Folder },
-    { label: 'Experience',   path: '/hackathons',   section: 'hackathons',   Icon: FolderKanban },
-    { label: 'Contact',      path: '/contact',      section: 'contact',      Icon: Mail },
+    { label: 'Home',         path: '/',            section: 'home' },
+    { label: 'About',        path: '/about',       section: 'about' },
+    { label: 'Education',    path: '/education',   section: 'education' },
+    { label: 'Skills',       path: '/skills',      section: 'skills' },
+    { label: 'Projects',     path: '/projects',    section: 'projects' },
+    { label: 'Full Stack',   path: '/fullstack',   section: 'fullstack' },
+    { label: 'Hackathons',   path: '/hackathons',  section: 'hackathons' },
+    { label: 'Certificates', path: '/certificates',section: 'certificates' },
+    { label: 'Contact',      path: '/contact',     section: 'contact' },
 ];
 
 const Logo = memo(() => {
     const lenis = useLenis();
     const handleLogoClick = () => {
-        if (lenis) lenis.scrollTo(0, { duration: 1.0 });
-        else window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (lenis) {
+            lenis.scrollTo(0, { duration: 1.0 });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     };
 
     return (
-        <Link to="/" onClick={handleLogoClick} aria-label="Ansh Patel Home" className="flex items-center group">
-            {/* Sharp geometric AP monogram matching reference */}
-            <svg width="42" height="32" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform group-hover:scale-105">
-                <path d="M6 42L24 6H31L18 34H30L27 42H6Z" fill="#FFFFFF" />
-                <path d="M26 42L34 6H48C55 6 59 10 58 17C57 24 51 28 43 28H35L32 42H26ZM37 22H43C47 22 50 20 51 17C51.5 14 49 12 45 12H39L37 22Z" fill="#F97316" />
-            </svg>
-        </Link>
+        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} style={{ willChange: 'transform' }}>
+            <Link to="/" onClick={handleLogoClick} aria-label="Home" className="flex items-center gap-3">
+                {/* Glowing ring + logo image */}
+                <div className="relative w-10 h-10 shrink-0">
+                    {/* Outer animated glow ring */}
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-plasma to-magenta opacity-30 blur-[6px] animate-pulse pointer-events-none" />
+                    {/* Clean circle container */}
+                    <div className="relative w-full h-full rounded-full overflow-hidden border border-plasma/40 shadow-[0_0_12px_rgba(34,211,238,0.2)]">
+                        <img 
+                            src={logoImg} 
+                            alt="Ansh Patel Logo" 
+                            loading="lazy"
+                            className="w-full h-full object-cover bg-void"
+                        />
+                    </div>
+                </div>
+                {/* Name text */}
+                <span className="hidden sm:block font-display font-bold text-lg tracking-tight text-white hover:text-plasma transition-colors duration-300">
+                    Ansh Patel
+                </span>
+            </Link>
+        </motion.div>
     );
 });
 Logo.displayName = 'Logo';
 
-const NavLink = memo(({ label, path, section, activeSection, Icon }) => {
+/* ── Nav link ─────────────────────────────────────────────── */
+const NavLink = memo(({ label, path, section, activeSection }) => {
     const location = useLocation();
     const lenis = useLenis();
     const isActive = activeSection === section || (location.pathname === path && activeSection === 'home' && path === '/');
 
     const handleClick = () => {
         if (path === '/') {
-            if (lenis) lenis.scrollTo(0, { duration: 1.0 });
-            else window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (lenis) {
+                lenis.scrollTo(0, { duration: 1.0 });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         } else {
             const el = document.getElementById(section);
             if (el) {
-                if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.0 });
-                else el.scrollIntoView({ behavior: 'smooth' });
+                if (lenis) {
+                    lenis.scrollTo(el, { offset: -60, duration: 1.0 });
+                } else {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                }
             }
         }
     };
@@ -54,23 +83,28 @@ const NavLink = memo(({ label, path, section, activeSection, Icon }) => {
         <Link
             to={path}
             onClick={handleClick}
-            className={`relative flex items-center gap-2 px-4 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 ${
-                isActive
-                    ? 'text-orange-400 bg-orange-500/15 border border-orange-500/60 shadow-[0_0_16px_rgba(249,115,22,0.25)]'
-                    : 'text-slate-300 hover:text-white border border-transparent hover:bg-white/5'
+            className={`relative px-3.5 py-2 text-sm font-bold rounded-full transition-colors duration-300 ${
+                isActive ? 'text-void' : 'text-slate-400 hover:text-white'
             }`}
         >
-            <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-orange-400' : 'text-slate-400'}`} />
-            <span>{label}</span>
+            {isActive && (
+                <motion.div
+                    layoutId="nav-pill"
+                    className="absolute inset-0 bg-gradient-to-r from-plasma to-arc rounded-full shadow-[0_0_18px_rgba(34,211,238,0.45)]"
+                    style={{ zIndex: -1 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+            )}
+            <span className="relative z-10">{label}</span>
         </Link>
     );
 });
 NavLink.displayName = 'NavLink';
 
+/* ── Navigation ───────────────────────────────────────────── */
 const Navigation = ({ activeSection }) => {
-    const [scrolled, setScrolled] = useState(false);
+    const [scrolled,   setScrolled]   = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [lightAccent, setLightAccent] = useState(false);
     const lenis = useLenis();
 
     useEffect(() => {
@@ -79,114 +113,112 @@ const Navigation = ({ activeSection }) => {
         return () => window.removeEventListener('scroll', handle);
     }, []);
 
-    const toggleTheme = () => {
-        setLightAccent(prev => {
-            const next = !prev;
-            document.documentElement.classList.toggle('light', next);
-            return next;
-        });
-    };
-
     const handleMobileNavClick = (path, section) => {
         setMobileOpen(false);
         if (path === '/') {
-            if (lenis) lenis.scrollTo(0, { duration: 1.0 });
-            else window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (lenis) {
+                lenis.scrollTo(0, { duration: 1.0 });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         } else {
             const el = document.getElementById(section);
             if (el) {
-                if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.0 });
-                else el.scrollIntoView({ behavior: 'smooth' });
+                if (lenis) {
+                    lenis.scrollTo(el, { offset: -60, duration: 1.0 });
+                } else {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                }
             }
         }
     };
 
     return (
         <>
-            <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                scrolled ? 'py-3 bg-[#090a0f]/85 backdrop-blur-xl border-b border-white/5' : 'py-5 bg-transparent'
-            }`}>
-                <div className="mx-auto max-w-7xl px-4 sm:px-8 flex items-center justify-between gap-4">
-                    {/* Left AP Logo */}
-                    <Logo />
+            {/* ── Desktop floating pill ──────────────────────────── */}
+            <div className="fixed top-6 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none">
+                <motion.nav
+                    initial={{ y: -80, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.1 }}
+                    style={{ willChange: 'transform' }}
+                    className="mx-auto max-w-7xl pointer-events-auto"
+                >
+                    {/* Gradient border wrapper */}
+                    <div className={`relative rounded-full transition-all duration-500 ${
+                        scrolled ? 'p-px bg-gradient-to-r from-plasma/40 via-magenta/20 to-arc/40 shadow-[0_16px_48px_rgba(0,0,0,0.55)]' : ''
+                    }`}>
+                        <div className={`flex items-center justify-between rounded-full px-4 sm:px-6 py-3 transition-all duration-500 ${
+                            scrolled ? 'bg-[#080c14]/85 backdrop-blur-2xl' : 'bg-transparent'
+                        }`}>
+                            <Logo />
 
-                    {/* Center Floating Glass Pill Nav */}
-                    <nav
-                        aria-label="Primary Navigation"
-                        className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#14161f]/80 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
-                    >
-                        {navItems.map(({ label, path, section, Icon }) => (
-                            <NavLink
-                                key={label}
-                                label={label}
-                                path={path}
-                                section={section}
-                                activeSection={activeSection}
-                                Icon={Icon}
-                            />
-                        ))}
-                    </nav>
+                            {/* Desktop links */}
+                            <div className="hidden lg:flex items-center gap-1">
+                                {navItems.map(({ label, path, section }) => (
+                                    <NavLink
+                                        key={label}
+                                        label={label}
+                                        path={path}
+                                        section={section}
+                                        activeSection={activeSection}
+                                    />
+                                ))}
+                            </div>
 
-                    {/* Right Theme Toggle Pill + Mobile Hamburger */}
-                    <div className="flex items-center gap-2.5">
-                        <button
-                            onClick={toggleTheme}
-                            aria-label="Toggle theme"
-                            className="hidden sm:flex items-center w-14 h-7 rounded-full bg-[#1a1c24]/90 border border-white/15 p-1 transition-colors cursor-pointer"
-                        >
-                            <span
-                                className={`flex items-center justify-center w-5 h-5 rounded-full bg-orange-500/20 border border-orange-500/60 transition-transform duration-200 ${
-                                    lightAccent ? 'translate-x-7' : 'translate-x-0'
-                                }`}
-                            >
-                                <Sun className="w-3 h-3 text-orange-400" />
-                            </span>
-                        </button>
-
-                        <button
-                            onClick={() => setMobileOpen(o => !o)}
-                            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                            className="lg:hidden p-2.5 rounded-full bg-[#12141c]/90 border border-white/10 hover:border-orange-500/40 transition-colors"
-                        >
-                            {mobileOpen
-                                ? <X className="w-5 h-5 text-orange-400" />
-                                : <Menu className="w-5 h-5 text-orange-400" />
-                            }
-                        </button>
+                            {/* Mobile hamburger */}
+                            <div className="lg:hidden">
+                                <motion.button
+                                    onClick={() => setMobileOpen(o => !o)}
+                                    whileTap={{ scale: 0.9 }}
+                                    aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                                    className="p-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-plasma/30 transition-all duration-300"
+                                >
+                                    <AnimatePresence mode="wait" initial={false}>
+                                        {mobileOpen
+                                            ? <motion.span key="x"    initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}><X    className="w-5 h-5 text-plasma" /></motion.span>
+                                            : <motion.span key="menu" initial={{ rotate: 90, opacity: 0 }}  animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}><Menu className="w-5 h-5 text-plasma" /></motion.span>
+                                        }
+                                    </AnimatePresence>
+                                </motion.button>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </header>
+                </motion.nav>
+            </div>
 
-            {/* Mobile dropdown */}
+            {/* ── Mobile dropdown ────────────────────────────────── */}
             <AnimatePresence>
                 {mobileOpen && (
                     <motion.div
                         key="mobile-menu"
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.18 }}
-                        className="fixed top-20 left-4 right-4 lg:hidden z-40"
+                        initial={{ opacity: 0, y: -12, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -12, scale: 0.96 }}
+                        transition={{ duration: 0.2, ease: 'easeOut' }}
+                        className="fixed top-24 left-4 right-4 lg:hidden z-40"
                     >
-                        <div className="bg-[#0d0f17]/95 backdrop-blur-2xl border border-white/10 rounded-2xl p-3 flex flex-col gap-1 shadow-2xl">
-                            {navItems.map(({ label, path, section, Icon }) => {
-                                const isActive = activeSection === section;
-                                return (
-                                    <Link
-                                        key={label}
-                                        to={path}
-                                        onClick={() => handleMobileNavClick(path, section)}
-                                        className={`flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition-colors ${
-                                            isActive
-                                                ? 'bg-orange-500/15 border border-orange-500/40 text-orange-400'
-                                                : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                                        }`}
-                                    >
-                                        <Icon className="w-4 h-4" />
-                                        <span>{label}</span>
-                                    </Link>
-                                );
-                            })}
+                        {/* Gradient border wrapper */}
+                        <div className="p-px rounded-[2rem] bg-gradient-to-b from-plasma/30 via-magenta/10 to-transparent shadow-2xl">
+                            <div className="bg-[#080c14]/90 backdrop-blur-2xl rounded-[calc(2rem-1px)] p-3 flex flex-col gap-1">
+                                {navItems.map(({ label, path, section }) => {
+                                    const isActive = activeSection === section;
+                                    return (
+                                        <Link
+                                            key={label}
+                                            to={path}
+                                            onClick={() => handleMobileNavClick(path, section)}
+                                            className={`px-5 py-3.5 rounded-2xl text-center font-bold text-[15px] tracking-wide transition-all duration-200 ${
+                                                isActive
+                                                    ? 'bg-gradient-to-r from-plasma to-arc text-void shadow-[0_0_20px_rgba(34,211,238,0.3)]'
+                                                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                                            }`}
+                                        >
+                                            {label}
+                                        </Link>
+                                    );
+                                })}
+                            </div>
                         </div>
                     </motion.div>
                 )}
@@ -196,3 +228,4 @@ const Navigation = ({ activeSection }) => {
 };
 
 export default Navigation;
+

@@ -2,33 +2,31 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, memo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
-import { Menu, X, Home, User, Code2, Award, FolderKanban, Trophy, Mail, FileText } from 'lucide-react';
+import { Menu, X, Home, Code2, Trophy, Folder, FolderKanban, Mail, Sun } from 'lucide-react';
 
 const navItems = [
     { label: 'Home',         path: '/',             section: 'home',         Icon: Home },
-    { label: 'About',        path: '/about',        section: 'about',        Icon: User },
     { label: 'Skills',       path: '/skills',       section: 'skills',       Icon: Code2 },
-    { label: 'Certificates', path: '/certificates', section: 'certificates', Icon: Award },
-    { label: 'Projects',     path: '/projects',     section: 'projects',     Icon: FolderKanban },
-    { label: 'Hackathons',   path: '/hackathons',   section: 'hackathons',   Icon: Trophy },
+    { label: 'Certificates', path: '/certificates', section: 'certificates', Icon: Trophy },
+    { label: 'Projects',     path: '/projects',     section: 'projects',     Icon: Folder },
+    { label: 'Experience',   path: '/hackathons',   section: 'hackathons',   Icon: FolderKanban },
     { label: 'Contact',      path: '/contact',      section: 'contact',      Icon: Mail },
 ];
 
 const Logo = memo(() => {
     const lenis = useLenis();
     const handleLogoClick = () => {
-        if (lenis) {
-            lenis.scrollTo(0, { duration: 1.0 });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     return (
-        <Link to="/" onClick={handleLogoClick} aria-label="Ansh Patel Home" className="flex items-center gap-1.5 group">
-            <span className="font-display font-black italic text-2xl sm:text-3xl tracking-tighter text-white group-hover:opacity-90 transition-opacity">
-                A<span className="text-orange-500">P</span>
-            </span>
+        <Link to="/" onClick={handleLogoClick} aria-label="Ansh Patel Home" className="flex items-center group">
+            {/* Sharp geometric AP monogram matching reference */}
+            <svg width="42" height="32" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform group-hover:scale-105">
+                <path d="M6 42L24 6H31L18 34H30L27 42H6Z" fill="#FFFFFF" />
+                <path d="M26 42L34 6H48C55 6 59 10 58 17C57 24 51 28 43 28H35L32 42H26ZM37 22H43C47 22 50 20 51 17C51.5 14 49 12 45 12H39L37 22Z" fill="#F97316" />
+            </svg>
         </Link>
     );
 });
@@ -56,9 +54,9 @@ const NavLink = memo(({ label, path, section, activeSection, Icon }) => {
         <Link
             to={path}
             onClick={handleClick}
-            className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 ${
+            className={`relative flex items-center gap-2 px-4 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 ${
                 isActive
-                    ? 'text-orange-400 bg-orange-500/15 border border-orange-500/40 shadow-[0_0_16px_rgba(249,115,22,0.25)]'
+                    ? 'text-orange-400 bg-orange-500/15 border border-orange-500/60 shadow-[0_0_16px_rgba(249,115,22,0.25)]'
                     : 'text-slate-300 hover:text-white border border-transparent hover:bg-white/5'
             }`}
         >
@@ -72,6 +70,7 @@ NavLink.displayName = 'NavLink';
 const Navigation = ({ activeSection }) => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [lightAccent, setLightAccent] = useState(false);
     const lenis = useLenis();
 
     useEffect(() => {
@@ -79,6 +78,14 @@ const Navigation = ({ activeSection }) => {
         window.addEventListener('scroll', handle, { passive: true });
         return () => window.removeEventListener('scroll', handle);
     }, []);
+
+    const toggleTheme = () => {
+        setLightAccent(prev => {
+            const next = !prev;
+            document.documentElement.classList.toggle('light', next);
+            return next;
+        });
+    };
 
     const handleMobileNavClick = (path, section) => {
         setMobileOpen(false);
@@ -97,7 +104,7 @@ const Navigation = ({ activeSection }) => {
     return (
         <>
             <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                scrolled ? 'py-3 bg-[#090a0f]/80 backdrop-blur-xl border-b border-white/5' : 'py-5 bg-transparent'
+                scrolled ? 'py-3 bg-[#090a0f]/85 backdrop-blur-xl border-b border-white/5' : 'py-5 bg-transparent'
             }`}>
                 <div className="mx-auto max-w-7xl px-4 sm:px-8 flex items-center justify-between gap-4">
                     {/* Left AP Logo */}
@@ -106,7 +113,7 @@ const Navigation = ({ activeSection }) => {
                     {/* Center Floating Glass Pill Nav */}
                     <nav
                         aria-label="Primary Navigation"
-                        className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#12141c]/85 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+                        className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#14161f]/80 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
                     >
                         {navItems.map(({ label, path, section, Icon }) => (
                             <NavLink
@@ -120,17 +127,21 @@ const Navigation = ({ activeSection }) => {
                         ))}
                     </nav>
 
-                    {/* Right Resume Pill + Mobile Hamburger */}
+                    {/* Right Theme Toggle Pill + Mobile Hamburger */}
                     <div className="flex items-center gap-2.5">
-                        <a
-                            href="https://drive.google.com/file/d/1Bfx1FGKSZ4_r5c3B28ntVoY3y2s4gdTn/view?usp=sharing"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#12141c]/85 border border-white/10 hover:border-orange-500/50 text-xs font-semibold text-slate-200 hover:text-orange-400 transition-all"
+                        <button
+                            onClick={toggleTheme}
+                            aria-label="Toggle theme"
+                            className="hidden sm:flex items-center w-14 h-7 rounded-full bg-[#1a1c24]/90 border border-white/15 p-1 transition-colors cursor-pointer"
                         >
-                            <FileText className="w-3.5 h-3.5 text-orange-400" />
-                            <span>Resume</span>
-                        </a>
+                            <span
+                                className={`flex items-center justify-center w-5 h-5 rounded-full bg-orange-500/20 border border-orange-500/60 transition-transform duration-200 ${
+                                    lightAccent ? 'translate-x-7' : 'translate-x-0'
+                                }`}
+                            >
+                                <Sun className="w-3 h-3 text-orange-400" />
+                            </span>
+                        </button>
 
                         <button
                             onClick={() => setMobileOpen(o => !o)}
@@ -176,15 +187,6 @@ const Navigation = ({ activeSection }) => {
                                     </Link>
                                 );
                             })}
-                            <a
-                                href="https://drive.google.com/file/d/1Bfx1FGKSZ4_r5c3B28ntVoY3y2s4gdTn/view?usp=sharing"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-orange-400 hover:bg-white/5"
-                            >
-                                <FileText className="w-4 h-4" />
-                                <span>Resume</span>
-                            </a>
                         </div>
                     </motion.div>
                 )}

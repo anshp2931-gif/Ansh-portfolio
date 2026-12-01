@@ -34,9 +34,12 @@
     <meta name="twitter:description" content="Portfolio of Ansh Patel — Full Stack Developer, 3x Hackathon Winner, AI Integrator from Gandhinagar, Gujarat." />
     <meta name="twitter:image" content="https://anshpatel.cv/ansh.png" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- Favicon (square 1:1 multiples of 48px for Google Search) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="shortcut icon" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png" />
+    <meta name="thumbnail" content="https://anshpatel.cv/ansh.png" />
 
     <!-- Preconnect to critical third-party origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,33 +59,59 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&display=swap" />
     </noscript>
 
-    <!-- JSON-LD Structured Data (helps Google show rich results) -->
+    <!-- JSON-LD Structured Data (helps Google show rich results & thumbnail) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Ansh Patel",
-      "url": "https://anshpatel.cv/",
-      "image": "https://anshpatel.cv/ansh.png",
-      "jobTitle": "Full Stack Developer & AI Integrator",
-      "description": "Full Stack Developer, AI Integrator and UI/UX Designer from Gandhinagar, Gujarat. 3x Hackathon Winner. B.Tech CSE student at Swami Narayan University.",
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Swami Narayan University"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Gandhinagar",
-        "addressRegion": "Gujarat",
-        "addressCountry": "IN"
-      },
-      "sameAs": [
-        "https://github.com/anshp2931-gif",
-        "https://www.linkedin.com/in/ansh-patel-059b1b399/",
-        "https://leetcode.com/u/oQmSnXIgw9/",
-        "https://youtube.com/@anshpatel_q4q"
-      ],
-      "knowsAbout": ["React", "Node.js", "Full Stack Development", "AI Integration", "UI/UX Design", "JavaScript"]
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://anshpatel.cv/#website",
+          "url": "https://anshpatel.cv/",
+          "name": "Ansh Patel Portfolio",
+          "publisher": { "@id": "https://anshpatel.cv/#person" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://anshpatel.cv/#webpage",
+          "url": "https://anshpatel.cv/",
+          "name": "Ansh Patel | Full Stack Developer & AI Integrator — Portfolio",
+          "isPartOf": { "@id": "https://anshpatel.cv/#website" },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://anshpatel.cv/ansh.png",
+            "width": 1254,
+            "height": 1254
+          },
+          "about": { "@id": "https://anshpatel.cv/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://anshpatel.cv/#person",
+          "name": "Ansh Patel",
+          "url": "https://anshpatel.cv/",
+          "image": "https://anshpatel.cv/ansh.png",
+          "jobTitle": "Full Stack Developer & AI Integrator",
+          "description": "Full Stack Developer, AI Integrator and UI/UX Designer from Gandhinagar, Gujarat. 3x Hackathon Winner. B.Tech CSE student at Swami Narayan University.",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Swami Narayan University"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Gandhinagar",
+            "addressRegion": "Gujarat",
+            "addressCountry": "IN"
+          },
+          "sameAs": [
+            "https://github.com/anshp2931-gif",
+            "https://www.linkedin.com/in/ansh-patel-059b1b399/",
+            "https://leetcode.com/u/oQmSnXIgw9/",
+            "https://youtube.com/@anshpatel_q4q"
+          ],
+          "knowsAbout": ["React", "Node.js", "Full Stack Development", "AI Integration", "UI/UX Design", "JavaScript"]
+        }
+      ]
     }
     </script>
   </head>

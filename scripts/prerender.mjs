@@ -7,6 +7,7 @@ const html = readFileSync(distHtmlPath, 'utf-8');
 const prerenderedRoot = `<div id="root">
       <main style="background:#030712;color:#f8fafc;font-family:Inter,system-ui,sans-serif;max-width:960px;margin:0 auto;padding:32px 20px;line-height:1.6;">
         <header id="home">
+          <img src="https://anshpatel.cv/ansh.png" alt="Ansh Patel — Full Stack Developer &amp; AI Integrator" width="400" height="400" style="border-radius:16px;max-width:200px;height:auto;" />
           <h1>Ansh Patel — Full Stack Developer &amp; AI Integrator</h1>
           <p>Portfolio of <strong>Ansh Patel</strong>, Full Stack (MERN) Developer, AI Integrator &amp; UI/UX Designer from Gandhinagar, Gujarat, India. B.Tech CSE student at Swami Narayan University and 3x Hackathon Winner.</p>
           <nav aria-label="Primary Links">

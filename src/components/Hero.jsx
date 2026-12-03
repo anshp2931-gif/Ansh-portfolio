@@ -135,10 +135,27 @@ const Hero = () => {
                         className="flex flex-col items-center text-center"
                     >
 
+                        {/* Profile Photo (above-the-fold for Google Search thumbnail) */}
+                        <motion.div
+                            variants={{ hidden: { scale: 0.85, opacity: 0 }, visible: { scale: 1, opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } }}
+                            className="mt-24 md:mt-28 mb-5 relative"
+                        >
+                            <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-plasma via-magenta to-arc opacity-40 blur-md pointer-events-none" />
+                            <img
+                                src="/ansh.png"
+                                alt="Ansh Patel — Full Stack Developer & AI Integrator"
+                                width={128}
+                                height={128}
+                                fetchPriority="high"
+                                decoding="async"
+                                className="relative w-28 h-28 md:w-32 md:h-32 rounded-full object-cover border-2 border-plasma/50 shadow-[0_0_30px_rgba(245,158,11,0.25)]"
+                            />
+                        </motion.div>
+
                         {/* Name */}
                         <motion.h1
                             variants={{ hidden: { y: 40, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.7, ease: [0.22,1,0.36,1] } } }}
-                            className="font-display uppercase leading-none mb-4 mt-28 md:mt-40 lg:mt-48"
+                            className="font-display uppercase leading-none mb-4"
                             style={{ fontSize: 'clamp(2.8rem, 12vw, 8rem)', letterSpacing: '-0.04em' }}
                         >
                             <span className="hero-name-gradient">Ansh</span>

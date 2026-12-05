@@ -1,25 +1,91 @@
-import { motion } from "framer-motion";
-import { Mail, MapPin, Send, AlertCircle, CheckCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Send, AlertCircle, CheckCircle, ArrowUpRight } from "lucide-react";
 import { seoConfig } from "../config/seoConfig";
-import { useState } from "react";
+import "./Contact.css";
+
+const HERO_STILL_URL =
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_031618_8ce6dca1-972d-429d-8d13-bf0691c37848.png&w=2400&q=88";
+const ROCK_SPRITE_URL =
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025635_82593f6a-1cf7-41c1-94ac-96fb89ebfd1a.png&w=2400&q=85";
+const LANDSCAPE_STILL_URL =
+    "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82";
+
+const connectHotspots = [
+    { label: "Direct Email", value: "anshp2931@gmail.com", href: "mailto:anshp2931@gmail.com" },
+    { label: "GitHub", value: "@anshp2931-gif", href: "https://github.com/anshp2931-gif" },
+    { label: "LinkedIn", value: "Ansh Patel", href: "https://www.linkedin.com/in/ansh-patel-059b1b399/" },
+    { label: "YouTube", value: "@anshpatel_q4q", href: "https://youtube.com/@anshpatel_q4q" },
+];
+
+const featureLinks = [
+    { idx: "01", label: "Email · anshp2931@gmail.com", href: "mailto:anshp2931@gmail.com" },
+    { idx: "02", label: "GitHub · anshp2931-gif", href: "https://github.com/anshp2931-gif" },
+    { idx: "03", label: "LinkedIn · ansh-patel-059b1b399", href: "https://www.linkedin.com/in/ansh-patel-059b1b399/" },
+    { idx: "04", label: "LeetCode · oQmSnXIgw9", href: "https://leetcode.com/u/oQmSnXIgw9/" },
+    { idx: "05", label: "Resume · View PDF", href: "https://drive.google.com/file/d/1Bfx1FGKSZ4_r5c3B28ntVoY3y2s4gdTn/view?usp=sharing" },
+];
 
 const Contact = () => {
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        message: "",
-    });
+    const panelRef = useRef(null);
+    const tiltCardRef = useRef(null);
+    const [activeHotspot, setActiveHotspot] = useState(0);
+    const [statsAnimated, setStatsAnimated] = useState(false);
+    const [counts, setCounts] = useState({ frontend: 0, fullstack: 0, hackathons: 0, dedication: 0 });
 
+    const [formData, setFormData] = useState({ name: "", email: "", message: "" });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [error, setError] = useState("");
 
+    // Count-up stats when white panel enters view
+    useEffect(() => {
+        const el = panelRef.current;
+        if (!el || statsAnimated) return;
+        const obs = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setStatsAnimated(true);
+                    let start = null;
+                    const step = (ts) => {
+                        if (!start) start = ts;
+                        const p = Math.min((ts - start) / 1400, 1);
+                        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+                        setCounts({
+                            frontend: Math.round(6 * ease),
+                            fullstack: Math.round(2 * ease),
+                            hackathons: Math.round(4 * ease),
+                            dedication: Math.round(100 * ease),
+                        });
+                        if (p < 1) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                    obs.disconnect();
+                }
+            },
+            { threshold: 0.2 }
+        );
+        obs.observe(el);
+        return () => obs.disconnect();
+    }, [statsAnimated]);
+
+    const handleCardMove = (e) => {
+        const card = tiltCardRef.current;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+    };
+
+    const handleCardLeave = () => {
+        if (tiltCardRef.current) {
+            tiltCardRef.current.style.transform = "perspective(1000px) rotateY(0deg) rotateX(0deg)";
+        }
+    };
+
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        });
+        setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     };
 
     const handleSubmit = async (e) => {
@@ -28,315 +94,358 @@ const Contact = () => {
         setIsSubmitting(true);
 
         try {
-            // Send email using Formspree
-            // Your Form ID from formspree.io
-            const FORM_ID = "xgoprdje";
-            
-            const response = await fetch(`https://formspree.io/f/${FORM_ID}`, {
+            const response = await fetch("https://formspree.io/f/xgoprdje", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    name: formData.name,
-                    email: formData.email,
-                    message: formData.message,
-                }),
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
             });
 
             if (response.ok) {
                 setIsSubmitted(true);
                 setIsSubmitting(false);
-
-                // Reset form after 3 seconds
                 setTimeout(() => {
                     setIsSubmitted(false);
-                    setFormData({
-                        name: "",
-                        email: "",
-                        message: "",
-                    });
-                }, 3000);
+                    setFormData({ name: "", email: "", message: "" });
+                }, 3500);
             } else {
-                throw new Error("Failed to send - please check form configuration");
+                throw new Error("Failed to send");
             }
-        } catch (err) {
-            console.error("Email send error:", err);
-            setError(
-                "Failed to send message. Please check setup instructions or contact directly at anshp2931@gmail.com"
-            );
+        } catch {
+            setError("Failed to send message. Please email directly at anshp2931@gmail.com");
             setIsSubmitting(false);
         }
     };
 
-    const contactItem = {
-        hidden: { opacity: 0, x: -20 },
-        visible: { opacity: 1, x: 0 },
-    };
-
     return (
-        <section
-            id="contact"
-            className="min-h-screen py-24 px-4 xs:px-6 flex items-center bg-section overflow-hidden"
-        >
+        <section id="contact" className="moss-contact">
             <Helmet>
                 <title>{seoConfig.contact.title}</title>
                 <meta name="description" content={seoConfig.contact.description} />
             </Helmet>
-            <div className="max-w-6xl mx-auto w-full">
 
-                {/* Heading */}
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-20"
-                >
-                    <h2 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-black mb-4 text-gradient italic tracking-tighter uppercase">
-                        Let's Connect
-                    </h2>
+            {/* ── MISTY MOSS ISLAND STAGE ── */}
+            <div className="moss-stage">
+                <img src={HERO_STILL_URL} alt="" aria-hidden="true" className="moss-hero-bg" />
+                <div className="moss-mist-layer" aria-hidden="true" />
 
-                    <p className="text-secondary text-lg max-w-2xl mx-auto">
-                        Have a project in mind or want to discuss opportunities?
-                        I'd love to hear from you.
-                    </p>
-                </motion.div>
+                {/* Floating Rock Sprites */}
+                <div className="moss-rock moss-rock-1" aria-hidden="true">
+                    <div className="moss-rock-bob">
+                        <img
+                            src={ROCK_SPRITE_URL}
+                            alt=""
+                            style={{
+                                position: "absolute",
+                                maxWidth: "none",
+                                width: `${(1200 / 260) * 100}%`,
+                                left: `${(-30 / 260) * 100}%`,
+                                top: `${(-200 / 295) * 100}%`,
+                            }}
+                        />
+                    </div>
+                </div>
+                <div className="moss-rock moss-rock-3" aria-hidden="true">
+                    <div className="moss-rock-bob">
+                        <img
+                            src={ROCK_SPRITE_URL}
+                            alt=""
+                            style={{
+                                position: "absolute",
+                                maxWidth: "none",
+                                width: `${(1200 / 265) * 100}%`,
+                                left: `${(-895 / 265) * 100}%`,
+                                top: `${(-240 / 270) * 100}%`,
+                            }}
+                        />
+                    </div>
+                </div>
 
-                {/* Layout */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-
-                    {/* LEFT SIDE */}
-                    <motion.div
-                        initial={{ x: -200, opacity: 0 }}
-                        whileInView={{ x: 0, opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
-                        className="space-y-6"
-                    >
-
-                        {/* Contact Card */}
-                        <div
-                            className="glass rounded-2xl p-6 xs:p-8 border-white/5"
+                {/* Top Row: Chip + Headline + HUD Coordinates */}
+                <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col md:flex-row md:items-start justify-between gap-8">
+                    <div>
+                        <span className="moss-chip">Let&apos;s Connect</span>
+                        <h2
+                            className="mt-4 font-medium text-[#10291a]"
+                            style={{
+                                fontSize: "clamp(38px, 5vw, 72px)",
+                                lineHeight: 0.94,
+                                letterSpacing: "-0.045em",
+                            }}
                         >
-                            <h3 className="text-2xl font-bold mb-6 text-primary">
-                                Get in Touch
-                            </h3>
+                            Build the Next
+                            <br />
+                            Big Product Together
+                        </h2>
+                    </div>
 
-                            <motion.div
-                                className="space-y-5"
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true }}
-                                variants={{
-                                    visible: {
-                                        transition: {
-                                            staggerChildren: 0.2,
-                                        },
-                                    },
+                    {/* Mossline HUD Coordinates */}
+                    <div className="moss-hud self-start">
+                        <div className="moss-hud-brackets" />
+                        <span className="moss-chip">Gandhinagar · IN</span>
+                        <pre
+                            className="moss-mono mt-3 text-[11px] leading-relaxed tracking-[0.12em] text-white"
+                            style={{ textShadow: "0 1px 6px rgba(0,0,0,0.45)" }}
+                        >
+                            {`LAT  23.2156° N\nLON  72.6369° E\nOPEN FOR HIRE · 2026`}
+                        </pre>
+                    </div>
+                </div>
+
+                {/* Middle/Bottom: 4 Interactive Lime Hotspots + Left Caption */}
+                <div className="relative z-10 max-w-6xl mx-auto w-full mt-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                    <div
+                        className="pl-4 border-l-2 border-[#c6f35c] moss-mono text-[11.5px] leading-[1.75] tracking-[0.13em] uppercase text-[#10291a] bg-white/45 backdrop-blur-sm py-2 pr-4 rounded-r"
+                    >
+                        Full Stack Developer &amp; AI Integrator.
+                        <br />
+                        B.Tech CSE · Swami Narayan University.
+                        <br />
+                        Available for freelance &amp; full-time roles.
+                    </div>
+
+                    <div className="flex flex-wrap gap-3">
+                        {connectHotspots.map((spot, idx) => (
+                            <a
+                                key={spot.label}
+                                href={spot.href}
+                                target={spot.label !== "Direct Email" ? "_blank" : undefined}
+                                rel="noopener noreferrer"
+                                onMouseEnter={() => setActiveHotspot(idx)}
+                                className={`moss-hotspot ${activeHotspot === idx ? "is-on" : ""}`}
+                            >
+                                <span className="moss-hotspot-dot">
+                                    <span className="block w-2.5 h-[1.4px] bg-[#10291a]" />
+                                    <span className="block w-[1.4px] h-2.5 bg-[#10291a] absolute" />
+                                </span>
+                                <span className="moss-hotspot-pill">
+                                    <span>{spot.label}</span>
+                                    <em className="moss-hotspot-val not-italic">{spot.value}</em>
+                                </span>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            {/* ── WHITE ROUNDED SOLUTIONS-STYLE CONTACT PANEL ── */}
+            <div ref={panelRef} className="moss-panel">
+                <div className="max-w-6xl mx-auto">
+                    {/* Header Row */}
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                        <div>
+                            <span className="moss-chip">Direct Channels</span>
+                            <h3
+                                className="mt-4 font-medium text-[#10291a]"
+                                style={{
+                                    fontSize: "clamp(30px, 3.8vw, 54px)",
+                                    lineHeight: 1,
+                                    letterSpacing: "-0.04em",
+                                    maxWidth: 600,
                                 }}
                             >
-
-                                <motion.div
-                                    variants={contactItem}
-                                    className="flex items-center gap-4"
-                                >
-                                    <div className="p-3 bg-amber-500/10 light:bg-amber-100 rounded-xl">
-                                        <Mail className="w-5 h-5 text-amber-500 light:text-amber-600" />
-                                    </div>
-
-                                    <div>
-                                        <p className="text-sm text-secondary">Email</p>
-                                        <p className="font-medium text-primary">
-                                            anshp2931@gmail.com
-                                        </p>
-                                    </div>
-                                </motion.div>
-
-                                <motion.div
-                                    variants={contactItem}
-                                    className="flex items-center gap-4"
-                                >
-                                    <div className="p-3 bg-amber-500/10 light:bg-amber-100 rounded-xl">
-                                        <MapPin className="w-5 h-5 text-amber-500 light:text-amber-600" />
-                                    </div>
-
-                                    <div>
-                                        <p className="text-sm text-secondary">Location</p>
-                                        <p className="font-medium text-primary">
-                                            Gandhinagar, Gujarat
-                                        </p>
-                                    </div>
-                                </motion.div>
-
-                            </motion.div>
-                        </div>
-
-                        {/* Availability Card */}
-                        <div
-                            className="glass rounded-2xl p-6 xs:p-8 border-white/5"
-                        >
-                            <h3 className="text-xl font-bold mb-4 text-primary">
-                                Availability
+                                Ready to collaborate on your next web or AI project
                             </h3>
+                        </div>
+                        <p className="text-[15px] leading-relaxed text-[#4a5a4f] max-w-sm">
+                            Drop a message below or connect directly via email, GitHub, or LinkedIn — I usually respond within 24 hours.
+                        </p>
+                    </div>
 
-                            <p className="text-secondary">
-                                Currently open to new opportunities and interesting projects.
-                                Response time is typically within 24 hours.
-                            </p>
+                    {/* Main Grid: Left Feature List + Tilt Card | Right Contact Form */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-12">
+                        {/* Left Column (5 cols) */}
+                        <div className="lg:col-span-5 flex flex-col gap-6">
+                            {/* Tilt Landscape Card */}
+                            <div
+                                ref={tiltCardRef}
+                                onMouseMove={handleCardMove}
+                                onMouseLeave={handleCardLeave}
+                                className="moss-tilt-card"
+                            >
+                                <div
+                                    className="moss-tilt-bg"
+                                    style={{ backgroundImage: `url(${LANDSCAPE_STILL_URL})` }}
+                                />
+                                <div
+                                    className="absolute inset-0"
+                                    style={{
+                                        background:
+                                            "linear-gradient(180deg, rgba(10,25,15,0.45), transparent 40%, rgba(10,25,15,0.82))",
+                                    }}
+                                />
+                                <div className="relative z-10 h-full p-5 flex flex-col justify-between">
+                                    <div className="flex items-center justify-between">
+                                        <span className="moss-mono text-[10.5px] tracking-[0.14em] uppercase text-white/90">
+                                            [Ansh Patel · Portfolio]
+                                        </span>
+                                        <a
+                                            href="mailto:anshp2931@gmail.com"
+                                            aria-label="Email Ansh Patel"
+                                            className="w-7 h-7 rounded-full bg-[#c6f35c] text-[#10291a] flex items-center justify-center"
+                                        >
+                                            <ArrowUpRight className="w-4 h-4" />
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <div className="text-xl font-medium tracking-tight">
+                                            Field Station · Gandhinagar
+                                        </div>
+                                        <p className="text-xs text-white/80 mt-1">
+                                            MERN Stack · AI Integration · UI/UX Engineering
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* 5-Row Feature Links */}
+                            <div className="moss-feats">
+                                {featureLinks.map((row) => (
+                                    <a
+                                        key={row.idx}
+                                        href={row.href}
+                                        target={row.idx !== "01" ? "_blank" : undefined}
+                                        rel="noopener noreferrer"
+                                        className="moss-feat-row"
+                                    >
+                                        <span className="opacity-60">{row.idx}</span>
+                                        <span className="truncate">{row.label}</span>
+                                        <span className="moss-feat-arrow">→</span>
+                                    </a>
+                                ))}
+                            </div>
                         </div>
 
-                    </motion.div>
+                        {/* Right Column (7 cols): Formspree Contact Form */}
+                        <div className="lg:col-span-7 bg-[#f6f7f4] border border-[#10291a]/10 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div className="flex items-center justify-between mb-6">
+                                    <span className="moss-chip">Send A Message</span>
+                                    <span className="moss-mono text-[10.5px] text-[#2c4434]">
+                                        RESPONSE &lt; 24H
+                                    </span>
+                                </div>
 
-                    {/* RIGHT SIDE FORM */}
-                    <motion.div
-                        initial={{ x: 200, opacity: 0 }}
-                        whileInView={{ x: 0, opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
-                    >
-
-                        <motion.form
-                            onSubmit={handleSubmit}
-                            initial={{ opacity: 0, y: 50 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                            viewport={{ once: true }}
-                            className="glass rounded-2xl p-6 xs:p-8 space-y-6 border-white/5 shadow-xl"
-                        >
-
-                            {/* Error Message */}
-                            {error && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: -10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    className="p-4 bg-red-500/20 border border-red-500/30 rounded-xl flex items-start gap-3"
-                                >
-                                    <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                                    <p className="text-sm text-red-200">{error}</p>
-                                </motion.div>
-                            )}
-
-                            {/* Success Message */}
-                            {isSubmitted && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: -10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    className="p-4 bg-green-500/20 border border-green-500/30 rounded-xl flex items-start gap-3"
-                                >
-                                    <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                                    <div className="text-sm text-green-200">
-                                        <p className="font-semibold">Message Sent Successfully!</p>
-                                        <p className="mt-1">Thank you for reaching out. I'll get back to you soon.</p>
+                                <form onSubmit={handleSubmit} className="space-y-5">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label
+                                                htmlFor="contact-name"
+                                                className="block moss-mono text-[10.5px] tracking-[0.14em] uppercase text-[#2c4434] mb-2"
+                                            >
+                                                Your Name
+                                            </label>
+                                            <input
+                                                id="contact-name"
+                                                type="text"
+                                                name="name"
+                                                required
+                                                value={formData.name}
+                                                onChange={handleChange}
+                                                placeholder="Ansh Patel"
+                                                className="w-full px-4 py-3 bg-white border border-[#10291a]/15 rounded-md text-sm text-[#10291a] focus:outline-none focus:border-[#10291a]"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label
+                                                htmlFor="contact-email"
+                                                className="block moss-mono text-[10.5px] tracking-[0.14em] uppercase text-[#2c4434] mb-2"
+                                            >
+                                                Your Email
+                                            </label>
+                                            <input
+                                                id="contact-email"
+                                                type="email"
+                                                name="email"
+                                                required
+                                                value={formData.email}
+                                                onChange={handleChange}
+                                                placeholder="you@example.com"
+                                                className="w-full px-4 py-3 bg-white border border-[#10291a]/15 rounded-md text-sm text-[#10291a] focus:outline-none focus:border-[#10291a]"
+                                            />
+                                        </div>
                                     </div>
-                                </motion.div>
-                            )}
 
-                            {/* Name */}
-                            <div>
-                                <label htmlFor="contact-name" className="block text-sm font-medium mb-2 text-primary">
-                                    Name
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="contact-name"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    required
-                                    disabled={isSubmitting || isSubmitted}
-                                    placeholder="Your name"
-                                    className="w-full px-4 py-3 bg-white/5 light:bg-slate-100/50 border border-white/10 light:border-slate-300 rounded-xl 
-                  focus:outline-none focus:border-amber-500/50 light:focus:border-amber-500/50
-                  transition-all duration-300 focus:scale-[1.02] text-primary disabled:opacity-50 disabled:cursor-not-allowed"
-                                />
-                            </div>
-
-                            {/* Email */}
-                            <div>
-                                <label htmlFor="contact-email" className="block text-sm font-medium mb-2 text-primary">
-                                    Email
-                                </label>
-
-                                <input
-                                    type="email"
-                                    id="contact-email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    required
-                                    disabled={isSubmitting || isSubmitted}
-                                    placeholder="your.email@example.com"
-                                    className="w-full px-4 py-3 bg-white/5 light:bg-slate-100/50 border border-white/10 light:border-slate-300 rounded-xl 
-                  focus:outline-none focus:border-amber-500/50 light:focus:border-amber-500/50
-                  transition-all duration-300 focus:scale-[1.02] text-primary disabled:opacity-50 disabled:cursor-not-allowed"
-                                />
-                            </div>
-
-                            {/* Message */}
-                            <div>
-                                <label htmlFor="contact-message" className="block text-sm font-medium mb-2 text-primary">
-                                    Message
-                                </label>
-
-                                <textarea
-                                    id="contact-message"
-                                    name="message"
-                                    rows="5"
-                                    value={formData.message}
-                                    onChange={handleChange}
-                                    required
-                                    disabled={isSubmitting || isSubmitted}
-                                    placeholder="Tell me about your project..."
-                                    className="w-full px-4 py-3 bg-white/5 light:bg-slate-100/50 border border-white/10 light:border-slate-300 rounded-xl resize-none
-                  focus:outline-none focus:border-amber-500/50 light:focus:border-amber-500/50
-                  transition-all duration-300 focus:scale-[1.02] text-primary disabled:opacity-50 disabled:cursor-not-allowed"
-                                />
-                            </div>
-
-                            {/* Submit Button */}
-                            <motion.button
-                                type="submit"
-                                disabled={isSubmitting || isSubmitted}
-                                whileHover={!isSubmitting ? {
-                                    scale: 1.05,
-                                    boxShadow: "0px 0px 25px rgba(245,158,11,0.4)",
-                                } : {}}
-                                whileTap={!isSubmitting ? { scale: 0.95 } : {}}
-                                animate={isSubmitted ? { scale: [1, 1.1, 1] } : isSubmitting ? { scale: 1.02 } : {}}
-                                transition={{ duration: 0.4 }}
-                                className={`w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all duration-300 ${isSubmitted
-                                    ? "bg-green-500/20 text-green-500"
-                                    : "bg-amber-500/10 light:bg-amber-100 hover:bg-amber-500/20 light:hover:bg-amber-200 text-amber-500 light:text-amber-600"
-                                    }`}
-                            >
-                                {isSubmitting ? (
-                                    <>
-                                        <motion.div
-                                            animate={{ rotate: 360 }}
-                                            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                                            className="w-5 h-5 border-2 border-transparent border-t-current rounded-full"
+                                    <div>
+                                        <label
+                                            htmlFor="contact-message"
+                                            className="block moss-mono text-[10.5px] tracking-[0.14em] uppercase text-[#2c4434] mb-2"
+                                        >
+                                            Project Details / Message
+                                        </label>
+                                        <textarea
+                                            id="contact-message"
+                                            name="message"
+                                            rows={5}
+                                            required
+                                            value={formData.message}
+                                            onChange={handleChange}
+                                            placeholder="Tell me about your project, role, or idea..."
+                                            className="w-full px-4 py-3 bg-white border border-[#10291a]/15 rounded-md text-sm text-[#10291a] focus:outline-none focus:border-[#10291a] resize-none"
                                         />
-                                        Sending...
-                                    </>
-                                ) : isSubmitted ? (
-                                    <>
-                                        <Send className="w-5 h-5" />
-                                        Message Sent!
-                                    </>
-                                ) : (
-                                    <>
-                                        <Send className="w-5 h-5" />
-                                        Send Message
-                                    </>
-                                )}
-                            </motion.button>
+                                    </div>
 
-                        </motion.form>
+                                    {error && (
+                                        <div className="flex items-center gap-2 text-xs text-red-700 bg-red-50 border border-red-200 px-3.5 py-2.5 rounded-md">
+                                            <AlertCircle className="w-4 h-4 shrink-0" />
+                                            <span>{error}</span>
+                                        </div>
+                                    )}
 
-                    </motion.div>
+                                    {isSubmitted && (
+                                        <div className="flex items-center gap-2 text-xs text-[#10291a] bg-[#c6f35c]/40 border border-[#a9dd3a] px-3.5 py-2.5 rounded-md">
+                                            <CheckCircle className="w-4 h-4 shrink-0 text-[#4f8a12]" />
+                                            <span>Message sent! Thanks for reaching out — I&apos;ll reply soon.</span>
+                                        </div>
+                                    )}
 
+                                    <button
+                                        type="submit"
+                                        disabled={isSubmitting}
+                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-[#10291a] hover:bg-[#1e462e] text-white moss-mono text-xs tracking-[0.14em] uppercase transition-colors cursor-pointer disabled:opacity-60"
+                                    >
+                                        <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+                                        <Send className="w-3.5 h-3.5 text-[#c6f35c]" />
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Bottom 4-Column Mossline Count-Up Stats */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-6 border-t border-[#e0e5e0]">
+                        <div>
+                            <div className="text-4xl font-medium tracking-[-0.04em] text-[#10291a]">
+                                {counts.frontend}+
+                            </div>
+                            <div className="moss-mono text-[10.5px] tracking-[0.14em] uppercase text-[#6a7a6f] mt-1">
+                                Frontend Builds
+                            </div>
+                        </div>
+                        <div>
+                            <div className="text-4xl font-medium tracking-[-0.04em] text-[#10291a]">
+                                {counts.fullstack}+
+                            </div>
+                            <div className="moss-mono text-[10.5px] tracking-[0.14em] uppercase text-[#6a7a6f] mt-1">
+                                Full Stack Apps
+                            </div>
+                        </div>
+                        <div>
+                            <div className="text-4xl font-medium tracking-[-0.04em] text-[#10291a]">
+                                {counts.hackathons}+
+                            </div>
+                            <div className="moss-mono text-[10.5px] tracking-[0.14em] uppercase text-[#6a7a6f] mt-1">
+                                Hackathons Built
+                            </div>
+                        </div>
+                        <div>
+                            <div className="text-4xl font-medium tracking-[-0.04em] text-[#10291a]">
+                                {counts.dedication}%
+                            </div>
+                            <div className="moss-mono text-[10.5px] tracking-[0.14em] uppercase text-[#6a7a6f] mt-1">
+                                Dedication
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

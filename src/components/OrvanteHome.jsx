@@ -44,6 +44,7 @@ const avatarShots = [
 ];
 
 const studioFeedPhotos = ['/feed-1.jpg', '/feed-2.jpg', '/feed-3.jpg'];
+const hacksprintPhotos = ['/hacksprint-award.jpg', codinggitaImg, thirdpriceImg, groupImg];
 
 const OrvanteHome = () => {
     const lenis = useLenis();
@@ -60,6 +61,8 @@ const OrvanteHome = () => {
     const [trustVisible, setTrustVisible] = useState(false);
     const [feedIdx, setFeedIdx] = useState(0);
     const [feedPaused, setFeedPaused] = useState(false);
+    const [hackIdx, setHackIdx] = useState(0);
+    const [hackPaused, setHackPaused] = useState(false);
 
     // Count-up numbers
     const [projectsCount, setProjectsCount] = useState(0);
@@ -88,6 +91,15 @@ const OrvanteHome = () => {
         }, 2800);
         return () => clearInterval(timer);
     }, [feedPaused]);
+
+    // Auto-swap HackSprint photos every 3.0s (pause on hover)
+    useEffect(() => {
+        if (hackPaused) return;
+        const timer = setInterval(() => {
+            setHackIdx((prev) => (prev + 1) % hacksprintPhotos.length);
+        }, 3000);
+        return () => clearInterval(timer);
+    }, [hackPaused]);
 
     // Update sliding black pill on nav
     useEffect(() => {
@@ -353,11 +365,21 @@ const OrvanteHome = () => {
                         <div
                             role="button"
                             tabIndex={0}
+                            onMouseEnter={() => setHackPaused(true)}
+                            onMouseLeave={() => setHackPaused(false)}
                             onClick={() => scrollTo('hackathons')}
                             onKeyDown={(e) => e.key === 'Enter' && scrollTo('hackathons')}
                             className="orv-outnow-card"
                         >
-                            <img src={codinggitaImg} alt="HackSprint Project" className="orv-outnow-img" />
+                            {hacksprintPhotos.map((src, i) => (
+                                <img
+                                    key={src}
+                                    src={src}
+                                    alt={`HackSprint Project ${i + 1}`}
+                                    className={`orv-outnow-img ${hackIdx === i ? 'is-active' : ''}`}
+                                    style={{ opacity: hackIdx === i ? 1 : 0 }}
+                                />
+                            ))}
                             <div className="orv-outnow-arrow">↗</div>
                             <div className="orv-outnow-progress-track">
                                 <div className="orv-outnow-progress-fill" />

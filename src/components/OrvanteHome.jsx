@@ -348,9 +348,9 @@ const OrvanteHome = () => {
                             ))}
                             <div className="orv-stat-photo-top">Studio Feed · 0{feedIdx + 1}/03</div>
                             <div className="orv-stat-photo-bottom">
-                                <div className="orv-stat-num">{hackCount}x</div>
+                                <div className="orv-stat-num">3rd</div>
                                 <div className="orv-stat-label">
-                                    Hackathon winner across national events
+                                    Place at HackSprint &amp; 4+ hackathons built
                                 </div>
                             </div>
                         </div>
@@ -450,7 +450,7 @@ const OrvanteHome = () => {
                         </h2>
                         <p className="orv-trust-copy">
                             B.Tech CSE student at Swami Narayan University, shipping MERN stack products,
-                            AI tools, and winning national-level hackathons.
+                            AI tools, securing 3rd place at HackSprint &amp; building at hackathons.
                         </p>
 
                         {/* Frosted glass icon tiles */}
@@ -505,9 +505,9 @@ const OrvanteHome = () => {
                                     className="orv-archivo font-semibold leading-none"
                                     style={{ fontSize: 'calc(38 * var(--u))' }}
                                 >
-                                    {awardsCount}x
+                                    3rd
                                 </div>
-                                <div className="text-xs text-neutral-400 mt-1">Hackathon Awards</div>
+                                <div className="text-xs text-neutral-400 mt-1">HackSprint Position</div>
                             </div>
 
                             {/* SVG Laurel Badge */}
@@ -516,16 +516,16 @@ const OrvanteHome = () => {
                                     <path d="M22 58C10 46 10 22 24 12" stroke="#f4f4f4" strokeWidth="1.5" strokeLinecap="round" />
                                     <path d="M88 58C100 46 100 22 86 12" stroke="#f4f4f4" strokeWidth="1.5" strokeLinecap="round" />
                                     <text x="55" y="34" textAnchor="middle" fill="#f4f4f4" fontSize="8" fontWeight="700" letterSpacing="1">
-                                        HACKATHON
+                                        HACKSPRINT
                                     </text>
                                     <text x="55" y="46" textAnchor="middle" fill="#a3a3a3" fontSize="7" fontWeight="600" letterSpacing="1">
-                                        WINNER 2026
+                                        3RD PLACE · 2026
                                     </text>
                                 </svg>
                             </div>
 
                             <p className="text-xs text-neutral-400 leading-relaxed">
-                                Recognized at HackSprint, Kalix AI &amp; RapidResQ for rapid full-stack execution.
+                                Secured 3rd place at HackSprint (CodingGita) and participated in Kalix AI, Plant Pal &amp; RapidResQ.
                             </p>
                         </div>
 

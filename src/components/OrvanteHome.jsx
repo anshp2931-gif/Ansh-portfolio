@@ -500,31 +500,40 @@ const OrvanteHome = () => {
 
                         {/* Awards Card (#262626) */}
                         <div className="orv-trust-card orv-awards-card">
-                            <div>
+                            <img
+                                src="/hacksprint-award.jpg"
+                                alt="HackSprint 3rd Position Award"
+                                className="orv-awards-bg"
+                            />
+                            <div
+                                aria-hidden="true"
+                                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/70 pointer-events-none"
+                            />
+                            <div className="relative z-10">
                                 <div
                                     className="orv-archivo font-semibold leading-none"
                                     style={{ fontSize: 'calc(38 * var(--u))' }}
                                 >
                                     3rd
                                 </div>
-                                <div className="text-xs text-neutral-400 mt-1">HackSprint Position</div>
+                                <div className="text-xs text-neutral-300 mt-1">HackSprint Position</div>
                             </div>
 
                             {/* SVG Laurel Badge */}
-                            <div className="flex flex-col items-center justify-center my-2">
+                            <div className="relative z-10 flex flex-col items-center justify-center my-2">
                                 <svg width="110" height="72" viewBox="0 0 110 72" fill="none" aria-hidden="true">
                                     <path d="M22 58C10 46 10 22 24 12" stroke="#f4f4f4" strokeWidth="1.5" strokeLinecap="round" />
                                     <path d="M88 58C100 46 100 22 86 12" stroke="#f4f4f4" strokeWidth="1.5" strokeLinecap="round" />
                                     <text x="55" y="34" textAnchor="middle" fill="#f4f4f4" fontSize="8" fontWeight="700" letterSpacing="1">
                                         HACKSPRINT
                                     </text>
-                                    <text x="55" y="46" textAnchor="middle" fill="#a3a3a3" fontSize="7" fontWeight="600" letterSpacing="1">
+                                    <text x="55" y="46" textAnchor="middle" fill="#d4d4d4" fontSize="7" fontWeight="600" letterSpacing="1">
                                         3RD PLACE · 2026
                                     </text>
                                 </svg>
                             </div>
 
-                            <p className="text-xs text-neutral-400 leading-relaxed">
+                            <p className="relative z-10 text-xs text-neutral-300 leading-relaxed">
                                 Secured 3rd place at HackSprint (CodingGita) and participated in Kalix AI, Plant Pal &amp; RapidResQ.
                             </p>
                         </div>

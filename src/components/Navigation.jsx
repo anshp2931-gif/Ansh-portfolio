@@ -108,7 +108,8 @@ const Navigation = ({ activeSection }) => {
     const lenis = useLenis();
 
     useEffect(() => {
-        const handle = () => setScrolled(window.scrollY > 30);
+        const handle = () => setScrolled(window.scrollY > 820);
+        handle();
         window.addEventListener('scroll', handle, { passive: true });
         return () => window.removeEventListener('scroll', handle);
     }, []);
@@ -135,7 +136,8 @@ const Navigation = ({ activeSection }) => {
 
     return (
         <>
-            {/* ── Desktop floating pill ──────────────────────────── */}
+            {/* ── Desktop floating pill (shown after scrolling past hero) ── */}
+            {scrolled && (
             <div className="fixed top-6 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none">
                 <motion.nav
                     initial={{ y: -80, opacity: 0 }}
@@ -186,6 +188,7 @@ const Navigation = ({ activeSection }) => {
                     </div>
                 </motion.nav>
             </div>
+            )}
 
             {/* ── Mobile dropdown ────────────────────────────────── */}
             <AnimatePresence>

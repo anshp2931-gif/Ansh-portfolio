@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { ReactLenis, useLenis } from 'lenis/react';
 import { seoConfig } from './config/seoConfig';
 import Navigation from './components/Navigation';
-import Hero from './components/Hero';
+import OrvanteHome from './components/OrvanteHome';
 import Preloader from './components/Preloader';
 import HackathonWinnerModal, { useHackathonWinnerModal } from './components/HackathonWinnerModal';
 import './index.css';
@@ -174,7 +174,7 @@ function App() {
         <Routes>
           <Route path="/" element={
             <>
-              <Hero />
+              <OrvanteHome />
               <Suspense fallback={<SectionFallback />}>
                 <About />
               </Suspense>
@@ -210,7 +210,7 @@ function App() {
           {/* Fallback route - redirects to home */}
           <Route path="*" element={
             <>
-              <Hero />
+              <OrvanteHome />
               <Suspense fallback={<SectionFallback />}>
                 <About />
               </Suspense>

@@ -182,22 +182,22 @@ function App() {
                 <Skills />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <Education />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
                 <Projects />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <FullStackProjects />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
+                <Hackathon />
+              </Suspense>
+              <Suspense fallback={<SectionFallback />}>
+                <Education />
+              </Suspense>
+              <Suspense fallback={<SectionFallback />}>
                 <Figma />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Github />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <Hackathon />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Certificates />
@@ -218,22 +218,22 @@ function App() {
                 <Skills />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <Education />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
                 <Projects />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <FullStackProjects />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
+                <Hackathon />
+              </Suspense>
+              <Suspense fallback={<SectionFallback />}>
+                <Education />
+              </Suspense>
+              <Suspense fallback={<SectionFallback />}>
                 <Figma />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Github />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <Hackathon />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Certificates />

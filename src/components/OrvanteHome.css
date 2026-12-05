@@ -730,26 +730,27 @@
   filter: grayscale(100%) contrast(1.08);
 }
 
-/* ── PHONE (<= 760px) ── */
-@media (max-width: 760px) {
+/* ── TABLET & PHONE (<= 1024px) ── */
+@media (max-width: 1024px) {
   .orv-root {
-    --u: calc(100vw / 390);
+    --u: min(calc(100vw / 560), 1.25px);
   }
 
   .orv-hero {
     height: auto;
-    padding: calc(20 * var(--u)) calc(18 * var(--u)) calc(32 * var(--u));
+    padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(36 * var(--u));
   }
 
   .orv-hero-inner {
     width: 100%;
+    max-width: 680px;
     height: auto;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: calc(18 * var(--u));
   }
 
-  .orv-nav,
   .orv-date,
   .orv-contact-btn,
   .orv-title,
@@ -775,49 +776,71 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: calc(10 * var(--u));
     width: 100%;
   }
 
+  /* Keep .orv-nav relative so .orv-nav-slider stays inside the pill! */
   .orv-nav {
+    position: relative;
+    left: auto;
+    top: auto;
     height: calc(42 * var(--u));
     padding: calc(3 * var(--u));
   }
 
   .orv-nav-btn {
     height: calc(36 * var(--u));
-    padding: 0 calc(11 * var(--u));
-    font-size: calc(12 * var(--u));
+    padding: 0 calc(12 * var(--u));
+    font-size: max(12px, calc(12 * var(--u)));
   }
 
   .orv-contact-btn {
     width: calc(40 * var(--u));
     height: calc(40 * var(--u));
+    min-width: 40px;
+    min-height: 40px;
     padding: 0;
+    flex-shrink: 0;
   }
 
   .orv-contact-btn-text,
   .orv-date,
   .orv-avail,
+  .orv-glass-tile-1,
   .orv-glass-tile-2 {
     display: none;
   }
 
   .orv-title {
-    font-size: calc(54 * var(--u));
+    font-size: clamp(44px, calc(54 * var(--u)), 76px);
   }
 
   .orv-year {
-    font-size: calc(15 * var(--u));
+    font-size: max(14px, calc(15 * var(--u)));
+    margin-top: calc(-10 * var(--u));
+  }
+
+  .orv-about-tag {
+    font-size: max(12px, calc(12 * var(--u)));
   }
 
   .orv-about-copy {
     width: 100%;
+    font-size: max(14px, calc(14 * var(--u)));
+  }
+
+  .orv-book-btn,
+  .orv-growth-pill {
+    align-self: flex-start;
+    width: fit-content;
+    font-size: max(13px, calc(13 * var(--u)));
   }
 
   .orv-hero-photo-stage {
     position: relative;
     width: 100%;
-    height: calc(470 * var(--u));
+    height: clamp(360px, calc(460 * var(--u)), 560px);
     border-radius: calc(12 * var(--u));
     overflow: hidden;
   }
@@ -831,58 +854,100 @@
     mask-image: none;
   }
 
-  .orv-brand-plate {
-    position: absolute;
-    left: calc(16 * var(--u));
-    right: calc(16 * var(--u));
-    bottom: calc(64 * var(--u));
-    width: auto;
-    height: calc(62 * var(--u));
-  }
-
   .orv-hero-logos {
     position: absolute;
     left: calc(16 * var(--u));
     right: calc(16 * var(--u));
-    bottom: calc(20 * var(--u));
+    bottom: calc(18 * var(--u));
     width: auto;
-    font-size: calc(12 * var(--u));
+    font-size: max(12px, calc(12 * var(--u)));
+    gap: 16px;
   }
 
   .orv-stats-frame {
     width: 100%;
-    height: calc(200 * var(--u));
+    height: auto;
+    min-height: calc(200 * var(--u));
+  }
+
+  .orv-stat-num {
+    font-size: max(24px, calc(26 * var(--u)));
+  }
+
+  .orv-stat-label {
+    font-size: max(11px, calc(11 * var(--u)));
+  }
+
+  .orv-partner-chip {
+    font-size: max(10px, calc(9.5 * var(--u)));
+  }
+
+  .orv-mini-white-btn {
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .orv-stat-photo-card {
+    min-height: 190px;
   }
 
   .orv-outnow-wrap {
     width: 100%;
   }
 
+  .orv-outnow-head {
+    font-size: max(13px, calc(13 * var(--u)));
+  }
+
+  .orv-outnow-card {
+    height: clamp(190px, calc(210 * var(--u)), 280px);
+  }
+
+  .orv-bar {
+    height: 76px;
+  }
+
   .orv-bar-inner {
-    padding: 0 calc(18 * var(--u));
-    font-size: calc(11 * var(--u));
+    padding: 0 20px;
+    font-size: 12px;
+  }
+
+  .orv-statement-sec {
+    padding: 72px 20px 88px;
   }
 
   .orv-statement {
-    font-size: calc(28 * var(--u));
+    font-size: clamp(24px, 5.5vw, 38px);
   }
 
   .orv-subline {
-    font-size: calc(17 * var(--u));
-    margin-top: calc(70 * var(--u));
+    font-size: 17px;
+    margin-top: 48px;
+  }
+
+  .orv-trust-sec {
+    padding: 0 18px 72px;
   }
 
   .orv-trust-panel {
     grid-template-columns: 1fr;
-    padding: calc(28 * var(--u)) calc(18 * var(--u));
+    padding: 28px 18px;
+    gap: 24px;
   }
 
   .orv-trust-heading {
-    font-size: calc(38 * var(--u));
+    font-size: clamp(32px, 8vw, 44px);
+    margin-bottom: 12px;
+  }
+
+  .orv-trust-copy {
+    font-size: 14px;
+    max-width: 100%;
   }
 
   .orv-trust-cards {
     flex-direction: column;
+    gap: 16px;
   }
 
   .orv-avatar-card,
@@ -890,7 +955,23 @@
   .orv-portrait-card {
     width: 100%;
     height: auto;
-    min-height: calc(240 * var(--u));
+    min-height: 240px;
+    padding: 20px;
+  }
+
+  .orv-avatar-item {
+    width: 48px;
+    height: 48px;
+  }
+
+  .orv-portrait-card {
+    height: 320px;
+  }
+}
+
+@media (max-width: 760px) {
+  .orv-root {
+    --u: calc(100vw / 390);
   }
 }
 

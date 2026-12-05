@@ -101,13 +101,18 @@ const OrvanteHome = () => {
         return () => clearInterval(timer);
     }, [hackPaused]);
 
-    // Update sliding black pill on nav
+    // Update sliding black pill on nav (also on resize)
     useEffect(() => {
-        const idx = hoverIdx !== null ? hoverIdx : activeIdx;
-        const btn = btnRefs.current[idx];
-        if (btn) {
-            setSliderStyle({ left: btn.offsetLeft, width: btn.offsetWidth });
-        }
+        const updateSlider = () => {
+            const idx = hoverIdx !== null ? hoverIdx : activeIdx;
+            const btn = btnRefs.current[idx];
+            if (btn) {
+                setSliderStyle({ left: btn.offsetLeft, width: btn.offsetWidth });
+            }
+        };
+        updateSlider();
+        window.addEventListener('resize', updateSlider);
+        return () => window.removeEventListener('resize', updateSlider);
     }, [activeIdx, hoverIdx]);
 
     // Hero counters (1.4s)

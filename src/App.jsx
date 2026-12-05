@@ -3,7 +3,6 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ReactLenis, useLenis } from 'lenis/react';
 import { seoConfig } from './config/seoConfig';
-import Navigation from './components/Navigation';
 import OrvanteHome from './components/OrvanteHome';
 import Preloader from './components/Preloader';
 import HackathonWinnerModal, { useHackathonWinnerModal } from './components/HackathonWinnerModal';
@@ -167,8 +166,6 @@ function App() {
       <Suspense fallback={null}>
         <CustomCursor />
       </Suspense>
-
-      <Navigation activeSection={activeSection} />
 
       <main id="main-content">
         <Routes>

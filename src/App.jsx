@@ -107,8 +107,8 @@ function App() {
   useEffect(() => {
     if (showPreloader) return;
 
-    const path = location.pathname.replace(/^\//, '');
-    const targetId = path === '' ? 'home' : path;
+    const path = location.pathname.replace(/^\//, '').toLowerCase();
+    const targetId = path === '' || path === 'home' ? 'home' : path;
 
     const scrollToTarget = () => {
       if (targetId === 'home') {

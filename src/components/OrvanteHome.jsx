@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import codinggitaImg from '../assets/codinggita.jpg';
 import groupImg from '../assets/group.jpg';
@@ -9,10 +10,11 @@ import gu2Img from '../assets/Gu2.jpeg';
 import './OrvanteHome.css';
 
 const navLinks = [
-    { label: 'Home',     id: 'home' },
-    { label: 'Skills',   id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Contact',  id: 'contact' },
+    { label: 'Home',         id: 'home',         path: '/home' },
+    { label: 'About',        id: 'about',        path: '/about' },
+    { label: 'Projects',     id: 'projects',     path: '/projects' },
+    { label: 'Certificates', id: 'certificates', path: '/certificates' },
+    { label: 'Contact',      id: 'contact',      path: '/contact' },
 ];
 
 const techMarks = [
@@ -48,6 +50,8 @@ const hacksprintPhotos = ['/hacksprint-award.jpg', codinggitaImg, thirdpriceImg,
 
 const OrvanteHome = () => {
     const lenis = useLenis();
+    const navigate = useNavigate();
+    const location = useLocation();
     const heroPhotoRef = useRef(null);
     const statementSecRef = useRef(null);
     const trustPanelRef = useRef(null);
@@ -71,18 +75,31 @@ const OrvanteHome = () => {
     const [reposCount, setReposCount] = useState(0);
     const [awardsCount, setAwardsCount] = useState(0);
 
-    const scrollTo = (id) => {
+    const scrollTo = (id, routePath) => {
+        if (routePath && location.pathname.toLowerCase() !== routePath.toLowerCase()) {
+            navigate(routePath);
+        }
         if (id === 'home') {
             if (lenis) lenis.scrollTo(0, { duration: 1.0 });
-            else window.scrollTo({ top: 0, behavior: 'smooth' });
+            else window.scrollTo({ top: 0, behavior: 'auto' });
             return;
         }
         const el = document.getElementById(id);
         if (el) {
             if (lenis) lenis.scrollTo(el, { offset: -60, duration: 1.0 });
-            else el.scrollIntoView({ behavior: 'smooth' });
+            else el.scrollIntoView({ behavior: 'auto' });
         }
     };
+
+    useEffect(() => {
+        const clean = location.pathname.toLowerCase();
+        const matchIdx = navLinks.findIndex((item) => item.path === clean);
+        if (matchIdx !== -1) {
+            setActiveIdx(matchIdx);
+        } else if (clean === '/') {
+            setActiveIdx(0);
+        }
+    }, [location.pathname]);
 
     // Auto-swap Studio Feed photos every 2.8s (pause on hover)
     useEffect(() => {
@@ -259,7 +276,7 @@ const OrvanteHome = () => {
                                         onMouseEnter={() => setHoverIdx(idx)}
                                         onClick={() => {
                                             setActiveIdx(idx);
-                                            scrollTo(item.id);
+                                            scrollTo(item.id, item.path);
                                         }}
                                         className={`orv-nav-btn ${isActive ? 'is-active' : ''}`}
                                     >

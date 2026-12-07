@@ -87,10 +87,11 @@
   position: relative;
   z-index: 1;
   height: calc(40 * var(--u));
-  padding: 0 calc(20 * var(--u));
+  padding: 0 calc(16 * var(--u));
   border-radius: 999px;
-  font-size: calc(14 * var(--u));
+  font-size: calc(13.5 * var(--u));
   font-weight: 500;
+  white-space: nowrap;
   color: #111111;
   background: transparent;
   border: none;

@@ -23,7 +23,7 @@ const featureLinks = [
     { idx: "02", label: "GitHub · anshp2931-gif", href: "https://github.com/anshp2931-gif" },
     { idx: "03", label: "LinkedIn · ansh-patel-059b1b399", href: "https://www.linkedin.com/in/ansh-patel-059b1b399/" },
     { idx: "04", label: "LeetCode · oQmSnXIgw9", href: "https://leetcode.com/u/oQmSnXIgw9/" },
-    { idx: "05", label: "Resume · View PDF", href: "https://drive.google.com/file/d/1Bfx1FGKSZ4_r5c3B28ntVoY3y2s4gdTn/view?usp=sharing" },
+    { idx: "05", label: "Resume · View PDF", href: "https://drive.google.com/file/d/1fCcBY8l-1HdGgE3rEf-8IIy_OfCFEFlR/view?usp=sharing" },
 ];
 
 const Contact = () => {
@@ -165,11 +165,12 @@ const Contact = () => {
                     <div>
                         <span className="moss-chip">Let&apos;s Connect</span>
                         <h2
-                            className="mt-4 font-medium text-[#10291a]"
+                            className="mt-4 font-semibold text-[#141414]"
                             style={{
                                 fontSize: "clamp(38px, 5vw, 72px)",
                                 lineHeight: 0.94,
                                 letterSpacing: "-0.045em",
+                                textShadow: "0 2px 18px rgba(255,255,255,0.75)",
                             }}
                         >
                             Build the Next
@@ -179,12 +180,11 @@ const Contact = () => {
                     </div>
 
                     {/* Mossline HUD Coordinates */}
-                    <div className="moss-hud self-start">
+                    <div className="moss-hud self-start bg-white/80 backdrop-blur-md rounded-lg border border-black/10 shadow-sm">
                         <div className="moss-hud-brackets" />
                         <span className="moss-chip">Gandhinagar · IN</span>
                         <pre
-                            className="moss-mono mt-3 text-[11px] leading-relaxed tracking-[0.12em] text-white"
-                            style={{ textShadow: "0 1px 6px rgba(0,0,0,0.45)" }}
+                            className="moss-mono mt-3 text-[11px] leading-relaxed tracking-[0.12em] text-[#141414] font-medium"
                         >
                             {`LAT  23.2156° N\nLON  72.6369° E\nOPEN FOR HIRE · 2026`}
                         </pre>
@@ -214,8 +214,8 @@ const Contact = () => {
                                 className={`moss-hotspot ${activeHotspot === idx ? "is-on" : ""}`}
                             >
                                 <span className="moss-hotspot-dot">
-                                    <span className="block w-2.5 h-[1.4px] bg-[#10291a]" />
-                                    <span className="block w-[1.4px] h-2.5 bg-[#10291a] absolute" />
+                                    <span className="block w-2.5 h-[1.6px] bg-white" />
+                                    <span className="block w-[1.6px] h-2.5 bg-white absolute" />
                                 </span>
                                 <span className="moss-hotspot-pill">
                                     <span>{spot.label}</span>

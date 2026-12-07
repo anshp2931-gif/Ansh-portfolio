@@ -116,7 +116,7 @@ const CertificateCard = ({ cert, index }) => {
 
       {/* Floating details overlay on hover/click */}
       <div
-        className={`absolute inset-0 bg-void/90 backdrop-blur-xl p-8 flex flex-col justify-center text-center items-center rounded overflow-hidden transition-all duration-300 ${
+        className={`absolute inset-0 bg-[#141414]/92 backdrop-blur-xl p-8 flex flex-col justify-center text-center items-center rounded overflow-hidden transition-all duration-300 ${
           showDetails
             ? "opacity-100 scale-100"
             : "opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100"
@@ -126,11 +126,11 @@ const CertificateCard = ({ cert, index }) => {
           {cert.title}
         </h3>
         
-        <p className="text-amber-500 font-bold tracking-widest text-sm uppercase mb-4">
+        <p className="text-neutral-300 font-mono font-bold tracking-widest text-sm uppercase mb-4">
             {cert.date}
         </p>
 
-        <p className="text-slate-300 text-sm leading-relaxed mb-8">
+        <p className="text-neutral-300 text-sm leading-relaxed mb-8">
           {cert.details}
         </p>
 
@@ -140,7 +140,7 @@ const CertificateCard = ({ cert, index }) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="flex items-center gap-2 px-6 py-2.5 bg-white text-void rounded-full font-bold text-sm tracking-wide hover:bg-amber-500 transition-colors"
+            className="flex items-center gap-2 px-6 py-2.5 bg-white text-[#141414] rounded-full font-bold text-sm tracking-wide hover:bg-neutral-200 transition-colors"
           >
             Verify <ExternalLink className="w-4 h-4" />
           </a>
@@ -154,7 +154,7 @@ const Certificates = () => {
   return (
     <section
       id="certificates"
-      className="py-24 relative overflow-hidden px-4 md:px-8"
+      className="py-24 relative overflow-hidden px-4 md:px-8 bg-white text-[#141414] border-t border-neutral-200"
     >
       <Helmet>
         <title>{seoConfig.certificates.title}</title>
@@ -169,11 +169,11 @@ const Certificates = () => {
             className="text-center flex flex-col items-center justify-center mb-16"
         >
             <div className="flex items-center gap-4 mb-4">
-                <span className="w-12 h-px bg-gradient-to-l from-plasma to-transparent" />
-                <span className="badge-pill">Verification</span>
-                <span className="w-12 h-px bg-gradient-to-r from-plasma to-transparent" />
+                <span className="w-12 h-px bg-neutral-300" />
+                <span className="px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-widest bg-neutral-100 text-[#141414] border border-neutral-200">Verification</span>
+                <span className="w-12 h-px bg-neutral-300" />
             </div>
-            <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-7xl font-display font-medium text-gradient uppercase tracking-tighter">
+            <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-7xl font-display font-medium text-[#141414] uppercase tracking-tighter">
                 Certificates
             </h2>
         </motion.div>

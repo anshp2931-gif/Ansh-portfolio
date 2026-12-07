@@ -55,11 +55,10 @@ const FigmaCard = ({ design, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
-      className="group relative glass rounded-2xl overflow-hidden border border-white/10 hover:border-plasma/30 transition-all duration-300 flex flex-col"
-      style={{ "--accent": design.accentColor }}
+      className="group relative bg-white rounded-2xl overflow-hidden border border-neutral-200 hover:border-neutral-400 hover:shadow-lg transition-all duration-300 flex flex-col"
     >
       {/* Preview Image */}
-      <div className="relative h-56 overflow-hidden flex-shrink-0">
+      <div className="relative h-56 overflow-hidden flex-shrink-0 bg-neutral-100">
         <img
           src={design.image}
           alt={design.title}
@@ -68,25 +67,24 @@ const FigmaCard = ({ design, index }) => {
           loading="lazy"
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-void/95 via-void/30 to-transparent" />
 
         {/* Figma Logo Badge */}
-        <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md rounded-lg px-2 py-1 flex items-center gap-1.5 border border-white/10">
+        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-md rounded-lg px-2 py-1 flex items-center gap-1.5 border border-neutral-200 shadow-sm">
           <FigmaLogo />
-          <span className="text-white text-xs font-medium">Figma</span>
+          <span className="text-[#141414] text-xs font-medium">Figma</span>
         </div>
       </div>
 
       {/* Card Content */}
       <div className="p-5 flex flex-col flex-1">
-        <p className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color: design.accentColor }}>
+        <p className="text-xs font-mono font-semibold tracking-widest uppercase mb-1 text-neutral-500">
           {design.category}
         </p>
-        <h3 className="text-xl font-display font-bold text-white mb-2 leading-snug">
+        <h3 className="text-xl font-display font-bold text-[#141414] mb-2 leading-snug">
           {design.title}
         </h3>
         {!design.placeholder && (
-          <p className="text-white/50 text-sm leading-relaxed mb-4 flex-1">
+          <p className="text-neutral-600 text-sm leading-relaxed mb-4 flex-1">
             {design.description}
           </p>
         )}
@@ -97,8 +95,7 @@ const FigmaCard = ({ design, index }) => {
             {design.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs px-2 py-0.5 rounded-full border"
-                style={{ color: design.accentColor, borderColor: `${design.accentColor}40`, background: `${design.accentColor}10` }}
+                className="text-xs px-2.5 py-0.5 rounded-full border border-neutral-200 bg-neutral-100 text-neutral-700 font-mono"
               >
                 {tag}
               </span>
@@ -112,11 +109,11 @@ const FigmaCard = ({ design, index }) => {
             href={design.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-auto flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-semibold text-sm text-white border border-white/10 hover:border-plasma/40 hover:bg-plasma/10 transition-all duration-300 backdrop-blur-md"
+            className="mt-auto flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-semibold text-sm text-white bg-[#141414] hover:bg-neutral-800 transition-all duration-300"
           >
             <FigmaLogo />
             View in Figma
-            <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-60" />
+            <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-70" />
           </a>
         )}
       </div>
@@ -126,7 +123,7 @@ const FigmaCard = ({ design, index }) => {
 
 const Figma = () => {
   return (
-    <section id="figma" className="py-24 relative overflow-hidden px-4 md:px-8">
+    <section id="figma" className="py-24 relative overflow-hidden px-4 md:px-8 bg-white text-[#141414] border-t border-neutral-200">
       <Helmet>
         <title>{seoConfig.figma.title}</title>
         <meta name="description" content={seoConfig.figma.description} />
@@ -140,18 +137,18 @@ const Figma = () => {
           viewport={{ once: true }}
           className="flex items-center gap-4 mb-6"
         >
-          <span className="badge-pill flex items-center gap-2">
+          <span className="px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-widest bg-neutral-100 text-[#141414] border border-neutral-200 flex items-center gap-2">
             <FigmaLogo />
             Design Work
           </span>
-          <span className="w-16 h-px bg-gradient-to-r from-plasma to-transparent" />
+          <span className="w-16 h-px bg-neutral-300" />
         </motion.div>
 
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-2xl xs:text-3xl sm:text-5xl md:text-7xl font-display mb-16 text-gradient uppercase tracking-tighter"
+          className="text-2xl xs:text-3xl sm:text-5xl md:text-7xl font-display mb-16 text-[#141414] uppercase tracking-tighter"
         >
           Figma <br className="hidden sm:block" /> Designs
         </motion.h2>

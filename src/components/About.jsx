@@ -1,205 +1,203 @@
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import { Code2, Database, Terminal, Heart } from 'lucide-react';
 import { seoConfig } from '../config/seoConfig';
-
-import { Code2, Heart, Terminal, Database } from 'lucide-react';
-import { useState, useEffect, memo } from 'react';
 import profileImg from '../assets/ansh.png';
+import './About.css';
 
-/* ── Animated counter hook ──────────────────────────────── */
-const useCountUp = (end, duration = 2) => {
-    const [count, setCount] = useState(0);
-    useEffect(() => {
-        let rafId;
-        let startTime = null;
-        const animate = (time) => {
-            if (!startTime) startTime = time;
-            const progress = Math.min((time - startTime) / (duration * 1000), 1);
-            const easeProgress = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(easeProgress * end));
-            if (progress < 1) rafId = requestAnimationFrame(animate);
-        };
-        rafId = requestAnimationFrame(animate);
-        return () => cancelAnimationFrame(rafId);
-    }, [end, duration]);
-    return count;
-};
+const DUNES_URL =
+    'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261124_025933_fa37857a-0e54-406c-ae1a-9983cf44beaa.png&w=2048&q=85';
 
-/* ── Stat Card ──────────────────────────────────────────── */
-const StatCard = memo(({ label, value, icon: Icon, delay }) => {
-    const isNum = typeof value === 'number';
-    const count = useCountUp(isNum ? value : 0, 2.5);
+const coreIngredients = [
+    {
+        name: 'REACT.JS',
+        detail: 'Built modular SPAs, custom hooks, Framer Motion animations, and high-performance UIs across DineGrid, Steam Data Analytics, and 6+ production-style web apps.',
+    },
+    {
+        name: 'NODE.JS',
+        detail: 'Engineered RESTful APIs, Express.js middleware, authentication flows, and real-time Socket.IO / WebRTC backends powering HackSprint and DineGrid.',
+    },
+    {
+        name: 'MONGODB',
+        detail: 'Designed scalable NoSQL schemas, Mongoose models, indexing, and aggregation pipelines for full-stack booking and telemetry platforms.',
+    },
+    {
+        name: 'TAILWIND',
+        detail: 'Crafted responsive, mobile-first design systems, custom editorial grids, and fluid layouts tuned from 320px phones to 4K displays.',
+    },
+    {
+        name: 'AI INTEGRATION',
+        detail: 'Integrated LLM-driven clues, smart automation, and plant-care intelligence in HackSprint, Kalix AI, and Plant Pal.',
+    },
+    {
+        name: 'UI / UX',
+        detail: 'Focused on clean typography, visual hierarchy, Figma prototyping, and micro-interactions that leave a strong first impression.',
+    },
+];
 
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay, duration: 0.5 }}
-            className="card-cosmic p-6 flex flex-col items-center text-center justify-center relative group will-change-transform"
-        >
-            <div className="absolute inset-0 bg-gradient-to-br from-plasma/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-inherit" />
-            <div className="p-3 bg-plasma/10 rounded-xl mb-4 text-plasma group-hover:text-magenta transition-colors duration-300 border border-plasma/20">
-                <Icon className="w-6 h-6" />
-            </div>
-            <div className="metric-value text-3xl md:text-4xl mb-1">
-                {isNum ? count : value}
-                {isNum && <span className="text-xl">+</span>}
-            </div>
-            <div className="text-xs font-bold tracking-widest uppercase text-secondary group-hover:text-arc transition-colors">
-                {label}
-            </div>
-        </motion.div>
-    );
-});
-StatCard.displayName = 'StatCard';
+const stats = [
+    { label: 'Coding Yrs', value: '1+', Icon: Code2 },
+    { label: 'Projects', value: '6+', Icon: Database },
+    { label: 'Hackathons', value: '3+', Icon: Terminal },
+    { label: 'Focus', value: 'User Exp', Icon: Heart },
+];
 
-/* ── Terminal Window ────────────────────────────────────── */
-const TerminalWindow = memo(() => (
-    <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0d1117] shadow-2xl font-mono text-sm leading-relaxed">
-        {/* Title bar */}
-        <div className="bg-[#161b22] px-4 py-3 flex items-center gap-2 border-b border-white/5">
-            <div className="w-3 h-3 rounded-full bg-red-500/80" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-            <div className="w-3 h-3 rounded-full bg-green-500/80" />
-            <div className="ml-2 text-xs text-secondary font-sans font-medium">ansh@portfolio:~</div>
-        </div>
+const currentFocus = [
+    'Full-Stack MERN & Scalable Web Architecture',
+    'Real-Time Systems & AI Integrations',
+    'Data Structures, Algorithms & Problem Solving',
+];
 
-        {/* Terminal body */}
-        <div className="p-4 xs:p-5 md:p-6 text-gray-300 space-y-4">
-
-            {/* Block 1: whoami object */}
-            <div className="flex gap-4">
-                <span className="text-magenta font-bold shrink-0">➜</span>
-                <span className="text-arc">~</span>
-            </div>
-            <div className="pl-4 border-l border-white/10 space-y-3">
-                <p className="text-violet-300">{'{'}</p>
-                <p className="pl-4"><span className="text-arc">"name"</span>: <span className="text-green-400">"Ansh Patel"</span>,</p>
-                <p className="pl-4"><span className="text-arc">"role"</span>: <span className="text-green-400">"Full Stack Developer"</span>,</p>
-                <p className="pl-4"><span className="text-arc">"education"</span>: <span className="text-green-400">"B.E. Computer Engineering"</span>,</p>
-                <p className="pl-4"><span className="text-arc">"university"</span>: <span className="text-green-400">"Swami Narayan University"</span>,</p>
-                <p className="pl-4"><span className="text-arc">"experience"</span>: <span className="text-green-400">"CodingGita"</span>,</p>
-                <p className="pl-4"><span className="text-arc">"mission"</span>: <span className="text-green-400">"Building scalable web applications with clean code, performance &amp; user-centric design."</span></p>
-                <p className="text-violet-300">{'}'}</p>
-            </div>
-
-            {/* Block 2: ls skills/core */}
-            <div className="flex gap-4 pt-2">
-                <span className="text-magenta font-bold shrink-0">➜</span>
-                <span className="text-arc">~</span>
-                <span className="text-white">ls skills/core</span>
-            </div>
-            <div className="pl-8 text-secondary font-medium">
-                React.js&nbsp;&nbsp;Node.js&nbsp;&nbsp;MongoDB&nbsp;&nbsp;Tailwind&nbsp;&nbsp;AI_Integration
-            </div>
-
-            {/* Block 3: cat about.txt */}
-            <div className="flex gap-4 pt-2">
-                <span className="text-magenta font-bold shrink-0">➜</span>
-                <span className="text-arc">~</span>
-                <span className="text-white">cat about.txt</span>
-            </div>
-
-            {/* Bio output */}
-            <div className="pl-4 border-l-2 border-plasma/40 ml-2 space-y-2">
-                <p className="text-gray-200 leading-relaxed">
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-semibold">Full Stack Developer</span>{' '}
-                    skilled in building scalable web applications using modern frontend and backend technologies.
-                </p>
-                <p className="text-gray-400 leading-relaxed">
-                    Experienced in developing responsive interfaces and robust APIs. Passionate about{' '}
-                    <span className="text-white font-medium">clean code, performance, and user-centric design</span>.
-                </p>
-                <p className="text-gray-400 leading-relaxed">
-                    Currently pursuing a{' '}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-plasma to-magenta font-semibold">B.E. in Computer Engineering</span>{' '}
-                    at Swami Narayan University, with hands-on coding experience through{' '}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 font-bold">CodingGita</span>.
-                </p>
-            </div>
-
-            {/* Cursor */}
-            <div className="flex gap-4 pt-2 items-center">
-                <span className="text-magenta font-bold shrink-0">➜</span>
-                <span className="text-arc">~</span>
-                <div className="w-2 h-4 bg-white/70 animate-pulse" />
-            </div>
-        </div>
-    </div>
-));
-TerminalWindow.displayName = 'TerminalWindow';
-
-/* ── About Section ──────────────────────────────────────── */
 const About = () => {
+    const portraitRef = useRef(null);
+    const [activeSkill, setActiveSkill] = useState(0);
+
+    const handlePortraitMove = (e) => {
+        const el = portraitRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    };
+
+    const handlePortraitLeave = () => {
+        if (portraitRef.current) {
+            portraitRef.current.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+        }
+    };
+
     return (
-        <section id="about" className="py-24 px-4 md:px-8 relative overflow-hidden bg-void">
+        <section id="about" className="ember-about py-24 px-5 sm:px-8 md:px-12">
             <Helmet>
                 <title>{seoConfig.about.title}</title>
                 <meta name="description" content={seoConfig.about.description} />
             </Helmet>
 
-            {/* Watermark */}
-            <div className="absolute top-20 -left-10 text-[4rem] xs:text-[6rem] md:text-[16rem] lg:text-[20rem] font-display text-white/[0.015] select-none pointer-events-none uppercase tracking-tighter leading-none whitespace-nowrap">
-                Explore
-            </div>
+            {/* Warm Autumn Dunes Backdrop */}
+            <img src={DUNES_URL} alt="" aria-hidden="true" className="ember-dunes-bg" />
 
-            <div className="max-w-7xl mx-auto relative z-10">
+            <div className="relative z-10 max-w-6xl mx-auto">
+                {/* Top Editorial Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.6 }}
-                    className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start"
+                    className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
                 >
-                    {/* LEFT: Photo + Stats */}
-                    <div className="w-full lg:w-5/12">
-                        <motion.div
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                            className="relative aspect-auto rounded-[2rem] p-1 glow-box z-10 bg-void mb-10 overflow-hidden will-change-transform max-w-[340px] mx-auto lg:max-w-none"
+                    <div>
+                        <span className="inline-block text-xs tracking-[0.2em] uppercase text-neutral-500 mb-3 font-mono">
+                            ● B.Tech Computer Engineering (2025–2029)
+                        </span>
+                        <h2
+                            className="ember-headline"
+                            style={{ fontSize: 'clamp(42px, 6.2vw, 86px)' }}
                         >
-                            <img
-                                src={profileImg}
-                                alt="Ansh Patel - Full Stack Developer"
-                                width="340"
-                                height="400"
-                                sizes="(max-width: 768px) 340px, 400px"
-                                loading="eager"
-                                fetchPriority="high"
-                                decoding="async"
-                                className="w-full rounded-[1.8rem] object-cover transition-[filter] duration-700"
-                            />
-                            <div className="absolute inset-0 rounded-[1.8rem] border border-white/10 pointer-events-none" />
-                        </motion.div>
+                            About me
+                        </h2>
+                    </div>
+                    <p className="text-sm sm:text-base text-neutral-600 max-w-md leading-relaxed">
+                        Swami Narayan University · Gandhinagar, Gujarat — hands-on full-stack &amp; AI
+                        product engineering through CodingGita and national hackathons.
+                    </p>
+                </motion.div>
 
-                        {/* Stats Grid */}
+                {/* Main Two-Column Interactive Layout */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    {/* Left Column: 3D Tilt Portrait + 4 Interactive Stat Cards */}
+                    <div className="lg:col-span-5 flex flex-col gap-6">
+                        <div
+                            ref={portraitRef}
+                            onMouseMove={handlePortraitMove}
+                            onMouseLeave={handlePortraitLeave}
+                            className="ember-portrait-wrap"
+                        >
+                            <img src={profileImg} alt="Ansh Patel — Full Stack Developer" loading="lazy" />
+                        </div>
+
                         <div className="grid grid-cols-2 gap-4">
-                            <StatCard label="Coding Yrs" value={1}  icon={Code2}     delay={0.1} />
-                            <StatCard label="Projects"   value={6}  icon={Database}  delay={0.2} />
-                            <StatCard label="Hackathons" value={3}  icon={Terminal}  delay={0.3} />
-                            <StatCard label="Focus"      value="User Exp" icon={Heart} delay={0.4} />
+                            {stats.map(({ label, value, Icon }) => (
+                                <div key={label} className="ember-card p-5 flex flex-col items-center text-center">
+                                    <div className="p-2.5 rounded-xl bg-neutral-100 text-[#141414] mb-3 border border-neutral-200">
+                                        <Icon className="w-5 h-5" />
+                                    </div>
+                                    <div className="text-2xl sm:text-3xl font-semibold text-[#141414] leading-none">
+                                        {value}
+                                    </div>
+                                    <div className="mt-1.5 text-[11px] tracking-[0.14em] uppercase text-neutral-500 font-mono">
+                                        {label}
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
-                    {/* RIGHT: Heading + Terminal */}
-                    <div className="w-full lg:w-7/12 flex flex-col justify-start">
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="flex items-center gap-4 mb-6"
-                        >
-                            <span className="w-16 h-px bg-gradient-to-r from-plasma to-transparent" />
-                        </motion.div>
+                    {/* Right Column: About Me + Current Focus + Core Stack Blends */}
+                    <div className="lg:col-span-7 flex flex-col gap-6">
+                        {/* About Me Card */}
+                        <div className="ember-card p-6 sm:p-8">
+                            <h3 className="text-2xl sm:text-3xl font-semibold text-[#141414] mb-4">
+                                About Me
+                            </h3>
+                            <p className="text-sm sm:text-base leading-relaxed text-neutral-700 font-sans">
+                                B.Tech Computer Engineering (2025–2029) undergraduate at Swami Narayan
+                                University specializing in Full-Stack Web Development (MERN), AI
+                                integrations, and modern web architecture. Proven track record of shipping
+                                production-style applications, securing 3rd place at CodingGita HackSprint,
+                                and building real-time systems with clean code, performance, and
+                                user-centric design.
+                            </p>
+                        </div>
 
-                        <h2 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-display mb-10 text-shimmer uppercase tracking-tight">
-                            Engineering <br className="hidden sm:block" /> The Future
-                        </h2>
+                        {/* Current Focus Card */}
+                        <div className="ember-card p-6 sm:p-8">
+                            <div className="text-xs font-mono tracking-[0.18em] uppercase text-neutral-500 font-semibold mb-4">
+                                Current Focus
+                            </div>
+                            <ul className="space-y-3 font-sans">
+                                {currentFocus.map((item) => (
+                                    <li key={item} className="flex items-center gap-3 text-sm sm:text-base font-medium text-[#141414]">
+                                        <span className="w-2 h-2 rounded-full bg-[#141414] shrink-0" />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
 
-                        <TerminalWindow />
+                        {/* Core Stack Blends Card (richer details) */}
+                        <div className="ember-card p-6 sm:p-8">
+                            <div className="flex items-center justify-between gap-4 mb-4">
+                                <h3 className="text-lg sm:text-xl font-semibold text-[#141414] tracking-wide uppercase">
+                                    Core Stack Blends
+                                </h3>
+                                <span className="text-xs font-mono tracking-[0.14em] uppercase text-neutral-500">
+                                    Hover or click
+                                </span>
+                            </div>
+                            <div className="flex flex-wrap gap-2.5">
+                                {coreIngredients.map((item, idx) => (
+                                    <button
+                                        key={item.name}
+                                        type="button"
+                                        onMouseEnter={() => setActiveSkill(idx)}
+                                        onClick={() => setActiveSkill(idx)}
+                                        className={`ember-pill ${activeSkill === idx ? 'is-active' : ''}`}
+                                    >
+                                        {item.name}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="mt-4 p-4 rounded-xl bg-neutral-100 border border-neutral-200 font-sans text-sm text-neutral-700 leading-relaxed">
+                                <strong className="text-[#141414]">
+                                    {coreIngredients[activeSkill].name} —
+                                </strong>{' '}
+                                {coreIngredients[activeSkill].detail}
+                            </div>
+                        </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

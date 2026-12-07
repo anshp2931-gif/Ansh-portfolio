@@ -1,17 +1,18 @@
 .moss-contact {
-  --ink: #10291a;
-  --ink2: #2c4434;
-  --mist: #e7ebe8;
-  --paper: #f6f7f4;
-  --lime: #c6f35c;
-  --lime2: #a9dd3a;
-  --glass: rgba(244, 247, 243, 0.16);
-  --line: rgba(255, 255, 255, 0.28);
+  --ink: #141414;
+  --ink2: #52525b;
+  --mist: #f4f4f5;
+  --paper: #ffffff;
+  --lime: #141414;
+  --lime2: #27272a;
+  --glass: rgba(255, 255, 255, 0.85);
+  --line: rgba(20, 20, 20, 0.12);
   font-family: 'Inter Tight', 'Inter', sans-serif;
   color: var(--ink);
   background: var(--mist);
   position: relative;
   overflow: hidden;
+  border-top: 1px solid #e4e4e7;
 }
 
 .moss-mono {
@@ -24,8 +25,8 @@
   justify-content: center;
   height: 22px;
   padding: 0 9px;
-  background: var(--lime);
-  color: var(--ink);
+  background: #141414;
+  color: #ffffff;
   border-radius: 3px;
   font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   font-size: 10.5px;
@@ -38,7 +39,7 @@
 .moss-stage {
   position: relative;
   min-height: 78vh;
-  background: #dfe3e0;
+  background: #e4e4e7;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -48,13 +49,14 @@
 
 .moss-hero-bg {
   position: absolute;
-  inset: -6% -3% -3%;
-  width: 106%;
-  height: 112%;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
   object-fit: cover;
   object-position: center 42%;
   pointer-events: none;
-  opacity: 0.94;
+  opacity: 0.92;
 }
 
 .moss-mist-layer {
@@ -169,23 +171,26 @@
 }
 
 .moss-hotspot-pill {
-  background: rgba(246, 248, 245, 0.85);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  padding: 6px 10px;
-  border-radius: 4px;
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  padding: 6px 12px;
+  border-radius: 6px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: #141414;
   text-decoration: none;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
 .moss-hotspot-val {
-  color: #4f8a12;
+  color: #52525b;
   font-weight: 500;
   max-height: 0;
   overflow: hidden;
@@ -248,7 +253,7 @@
 }
 
 .moss-feat-row:hover {
-  color: #4f8a12;
+  color: #141414;
   padding-left: 6px;
 }
 

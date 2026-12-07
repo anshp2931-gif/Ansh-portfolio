@@ -18,7 +18,7 @@ const WorkCard = ({ item, index }) => {
             className="group"
         >
             {/* Image Box with Hover Details Overlay */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFE6D6] border border-[#1E1B1A]/15 shadow-sm">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-200 border border-neutral-200 shadow-sm rounded-2xl">
                 <img
                     src={image}
                     alt={title}
@@ -139,7 +139,7 @@ const EditorialWorkSection = ({ id, heading, subtitle, items = [] }) => {
     const rightItems = items.filter((_, i) => i % 2 === 1);
 
     return (
-        <section id={id} className="py-24 px-5 sm:px-8 md:px-12 bg-[#F7F1E6] text-[#1E1B1A] border-t border-[#1E1B1A]/15">
+        <section id={id} className="py-24 px-5 sm:px-8 md:px-12 bg-white text-[#141414] border-t border-neutral-200">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-start">
                 {/* Left Column: Heading + Even-indexed items (0, 2, 4...) */}
                 <div className="flex flex-col gap-12 md:gap-16">
@@ -151,12 +151,12 @@ const EditorialWorkSection = ({ id, heading, subtitle, items = [] }) => {
                         className="pt-2"
                     >
                         <h2
-                            className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase text-[#1E1B1A] tracking-wide"
+                            className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase text-[#141414] tracking-wide"
                             style={{ fontFamily: "'Oswald', sans-serif" }}
                         >
                             {heading}
                         </h2>
-                        <p className="mt-2.5 text-sm sm:text-base text-[#1E1B1A]/70 max-w-sm leading-relaxed">
+                        <p className="mt-2.5 text-sm sm:text-base text-neutral-600 max-w-sm leading-relaxed">
                             {subtitle}
                         </p>
                     </motion.div>

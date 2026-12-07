@@ -1,0 +1,154 @@
+.ansh-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(180deg, #ffffff 0%, #efefef 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.ansh-preloader.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ansh-word-stage {
+  perspective: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 12px);
+  user-select: none;
+}
+
+.ansh-letter {
+  display: inline-block;
+  font-family: 'Archivo', 'Inter Tight', sans-serif;
+  font-weight: 800;
+  font-size: clamp(56px, 12vw, 136px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #18181b;
+  text-shadow:
+    0 12px 28px rgba(24, 24, 27, 0.14),
+    0 2px 6px rgba(24, 24, 27, 0.08);
+  will-change: transform, opacity;
+  animation-duration: 1.35s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.ansh-letter-a {
+  color: #18181b;
+  animation-name: assembleA;
+  animation-delay: 0.05s;
+}
+
+.ansh-letter-n {
+  color: #3f3f46;
+  animation-name: assembleN;
+  animation-delay: 0.14s;
+}
+
+.ansh-letter-s {
+  color: #52525b;
+  animation-name: assembleS;
+  animation-delay: 0.22s;
+}
+
+.ansh-letter-h {
+  color: #27272a;
+  animation-name: assembleH;
+  animation-delay: 0.3s;
+}
+
+@keyframes assembleA {
+  0% {
+    opacity: 0;
+    transform: translate3d(-110px, -70px, 80px) rotate(-26deg) rotateY(-25deg) scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes assembleN {
+  0% {
+    opacity: 0;
+    transform: translate3d(-32px, 85px, -60px) rotate(19deg) rotateX(22deg) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes assembleS {
+  0% {
+    opacity: 0;
+    transform: translate3d(38px, -82px, -50px) rotate(-18deg) rotateX(-22deg) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes assembleH {
+  0% {
+    opacity: 0;
+    transform: translate3d(115px, 68px, 75px) rotate(24deg) rotateY(24deg) scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg) scale(1);
+  }
+}
+
+.ansh-counter {
+  position: absolute;
+  bottom: clamp(28px, 6vh, 52px);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #52525b;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  @keyframes assembleA {
+    0% { opacity: 0; transform: translate3d(-46px, -44px, 0) rotate(-20deg) scale(1.1); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  }
+  @keyframes assembleN {
+    0% { opacity: 0; transform: translate3d(-16px, 52px, 0) rotate(15deg) scale(0.9); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  }
+  @keyframes assembleS {
+    0% { opacity: 0; transform: translate3d(18px, -48px, 0) rotate(-15deg) scale(0.9); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  }
+  @keyframes assembleH {
+    0% { opacity: 0; transform: translate3d(48px, 42px, 0) rotate(18deg) scale(1.1); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ansh-letter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ansh-preloader {
+    transition: opacity 0.15s ease;
+  }
+}

@@ -5,7 +5,6 @@ import { ReactLenis, useLenis } from 'lenis/react';
 import { seoConfig } from './config/seoConfig';
 import OrvanteHome from './components/OrvanteHome';
 import Preloader from './components/Preloader';
-import HackathonWinnerModal, { useHackathonWinnerModal } from './components/HackathonWinnerModal';
 import './index.css';
 
 // Code-split below-the-fold sections for faster initial load
@@ -30,12 +29,80 @@ const SectionFallback = () => (
   </div>
 );
 
+// Isolated SEO head updater so section intersection never re-renders the main App tree
+const SeoHead = ({ pathname, showPreloader }) => {
+  const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    if (showPreloader) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+            break;
+          }
+        }
+      },
+      { root: null, rootMargin: '-25% 0px -65% 0px', threshold: 0 }
+    );
+
+    const sections = ['home', 'about', 'skills', 'projects', 'hackathons', 'education', 'github', 'certificates', 'contact'];
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [showPreloader]);
+
+  const currentMetadata = useMemo(() => {
+    if (pathname === '/') {
+      return seoConfig[activeSection] || seoConfig.home;
+    }
+    const path = pathname.split('/')[1];
+    return seoConfig[path] || seoConfig.home;
+  }, [pathname, activeSection]);
+
+  return (
+    <Helmet>
+      <title>{currentMetadata.title}</title>
+      <meta name="description" content={currentMetadata.description} />
+      <meta name="keywords" content="Ansh Patel, Full Stack Developer, AI Integrator, Portfolio, React Developer, Web Developer, UI/UX Designer" />
+      <meta name="author" content="Ansh Patel" />
+      <meta name="theme-color" content="#f4f4f5" />
+
+      {/* Open Graph / Facebook */}
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="https://anshpatel.cv/" />
+      <meta property="og:title" content={currentMetadata.title} />
+      <meta property="og:description" content={currentMetadata.description} />
+      <meta property="og:image" content="https://anshpatel.cv/ansh.png" />
+
+      {/* Twitter */}
+      <meta property="twitter:card" content="summary_large_image" />
+      <meta property="twitter:url" content="https://anshpatel.cv/" />
+      <meta property="twitter:title" content={currentMetadata.title} />
+      <meta property="twitter:description" content={currentMetadata.description} />
+      <meta property="twitter:image" content="https://anshpatel.cv/ansh.png" />
+    </Helmet>
+  );
+};
+
+const LENIS_OPTIONS = {
+  lerp: 0.1,
+  smoothWheel: true,
+  wheelMultiplier: 1,
+  touchMultiplier: 1,
+  syncTouch: false,
+  infinite: false,
+};
+
 function App() {
   const location = useLocation();
   const lenis = useLenis();
-  const [showPreloader, setShowPreloader] = useState(false);
-  const [preloaderExiting, setPreloaderExiting] = useState(true);
-  const { isOpen: isModalOpen, close: closeModal } = useHackathonWinnerModal(preloaderExiting);
+  const [showPreloader, setShowPreloader] = useState(true);
 
   useEffect(() => {
     if (showPreloader) return;
@@ -48,114 +115,39 @@ function App() {
         if (lenis) {
           lenis.scrollTo(0, { immediate: false, duration: 1.0 });
         } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: 'auto' });
         }
-        setActiveSection('home');
       } else {
         const el = document.getElementById(targetId);
         if (el) {
           if (lenis) {
             lenis.scrollTo(el, { offset: -60, immediate: false, duration: 1.0 });
           } else {
-            el.scrollIntoView({ behavior: 'smooth' });
+            el.scrollIntoView({ behavior: 'auto' });
           }
-          setActiveSection(targetId);
         }
       }
     };
 
-    // Give DOM a small moment to mount / lazy load
     const timer = setTimeout(scrollToTarget, 60);
     return () => clearTimeout(timer);
   }, [location.pathname, showPreloader, lenis]);
 
-  const [activeSection, setActiveSection] = useState('home');
-
-  useEffect(() => {
-    if (showPreloader) return;
-
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -70% 0px', // Adjust margin to detect section in "active" zone
-      threshold: 0,
-    };
-
-    const handleIntersect = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    const sections = ['home', 'about', 'skills', 'education', 'projects', 'fullstack', 'figma', 'github', 'hackathons', 'certificates', 'contact'];
-    
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [showPreloader]);
-
-  // Determine current metadata based on route or active scroll section
-  const currentMetadata = useMemo(() => {
-    if (location.pathname === '/') {
-      return seoConfig[activeSection] || seoConfig.home;
-    }
-    const path = location.pathname.split('/')[1];
-    return seoConfig[path] || seoConfig.home;
-  }, [location.pathname, activeSection]);
-
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
-    // Custom cursor: desktop only
     if (!isMobile) {
       document.body.style.cursor = 'none';
     }
   }, []);
 
-
   return (
     <>
-      <Helmet>
-        <title>{currentMetadata.title}</title>
-        <meta name="description" content={currentMetadata.description} />
-        <meta name="keywords" content="Ansh Patel, Full Stack Developer, AI Integrator, Portfolio, React Developer, Web Developer, UI/UX Designer" />
-        <meta name="author" content="Ansh Patel" />
-        <meta name="theme-color" content="#22d3ee" />
-
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://anshpatel.cv/" />
-        <meta property="og:title" content={currentMetadata.title} />
-        <meta property="og:description" content={currentMetadata.description} />
-        <meta property="og:image" content="https://anshpatel.cv/ansh.png" />
-
-        {/* Twitter */}
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://anshpatel.cv/" />
-        <meta property="twitter:title" content={currentMetadata.title} />
-        <meta property="twitter:description" content={currentMetadata.description} />
-        <meta property="twitter:image" content="https://anshpatel.cv/ansh.png" />
-      </Helmet>
+      <SeoHead pathname={location.pathname} showPreloader={showPreloader} />
 
       {showPreloader && (
-        <Preloader
-          onStartExit={() => setPreloaderExiting(true)}
-          onComplete={() => setShowPreloader(false)}
-        />
+        <Preloader onComplete={() => setShowPreloader(false)} />
       )}
-      <HackathonWinnerModal isOpen={isModalOpen} onClose={closeModal} />
-      <ReactLenis root options={{ 
-      lerp: 0.12,
-      duration: 1.0,
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.0,
-      infinite: false,
-    }}>
+      <ReactLenis root options={LENIS_OPTIONS}>
     <div className="relative min-h-screen">
       {/* Background Interactive Layer */}
       <Suspense fallback={null}>
@@ -182,16 +174,10 @@ function App() {
                 <Projects />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <FullStackProjects />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
                 <Hackathon />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Education />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <Figma />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Github />
@@ -218,16 +204,10 @@ function App() {
                 <Projects />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
-                <FullStackProjects />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
                 <Hackathon />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Education />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <Figma />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Github />

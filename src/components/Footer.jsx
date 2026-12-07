@@ -36,20 +36,20 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="relative py-12 px-4 md:px-8 border-t border-white/10 light:border-slate-200">
+        <footer className="relative py-12 px-4 md:px-8 bg-[#f4f4f5] text-[#141414] border-t border-neutral-200">
             <div className="max-w-7xl mx-auto">
                 <div className="grid grid-cols-1 sm:grid-cols-2 tb:grid-cols-3 gap-10 md:gap-8 mb-12">
                     {/* Brand */}
                     <div className="sm:col-span-2 tb:col-span-1">
-                        <h2 className="text-3xl font-black text-gradient mb-3 uppercase italic tracking-tighter">Ansh Patel</h2>
-                        <p className="text-secondary text-base max-w-md font-light">
+                        <h2 className="text-3xl font-black text-[#141414] mb-3 uppercase italic tracking-tighter">Ansh Patel</h2>
+                        <p className="text-neutral-600 text-base max-w-md font-light">
                             Building the future of the web, one line of code at a time. Focused on high-performance, accessible, and beautiful digital experiences.
                         </p>
                     </div>
 
                     {/* Quick Links */}
                     <div className="flex flex-col">
-                        <h3 className="font-bold mb-5 text-primary uppercase tracking-widest text-sm text-arc">Quick Links</h3>
+                        <h3 className="font-bold mb-5 text-[#141414] uppercase tracking-widest text-sm">Quick Links</h3>
                         <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                             {[
                                 { label: 'Home', href: '/' },
@@ -62,7 +62,7 @@ const Footer = () => {
                                 <Link
                                     key={label}
                                     to={href}
-                                    className="text-secondary hover:text-arc light:hover:text-indigo-600 transition-all text-sm font-medium hover:translate-x-1"
+                                    className="text-neutral-600 hover:text-[#141414] transition-all text-sm font-medium hover:translate-x-1"
                                 >
                                     {label}
                                 </Link>
@@ -72,18 +72,20 @@ const Footer = () => {
 
                     {/* Social */}
                     <div className="flex flex-col">
-                        <h3 className="font-bold mb-5 text-primary uppercase tracking-widest text-sm text-arc">Connect</h3>
+                        <h3 className="font-bold mb-5 text-[#141414] uppercase tracking-widest text-sm">Connect</h3>
                         <div className="flex flex-wrap gap-3">
                             {socialLinks.map(({ Icon, href, label }) => (
                                 <motion.a
                                     key={label}
                                     href={href}
-                                    className="p-3.5 glass glass-hover rounded-2xl border border-white/5"
-                                    whileHover={{ scale: 1.1, y: -2, backgroundColor: "rgba(99, 102, 241, 0.1)" }}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="p-3.5 bg-white rounded-2xl border border-neutral-200 hover:border-neutral-400 shadow-sm"
+                                    whileHover={{ scale: 1.1, y: -2 }}
                                     whileTap={{ scale: 0.9 }}
                                     aria-label={label}
                                 >
-                                    <Icon className="w-5 h-5 text-arc light:text-indigo-600" />
+                                    <Icon className="w-5 h-5 text-[#141414]" />
                                 </motion.a>
                             ))}
                         </div>
@@ -94,7 +96,7 @@ const Footer = () => {
                 <div className="flex justify-center mb-6">
                     <motion.button
                         onClick={scrollToTop}
-                        className="group flex items-center gap-2 px-5 py-2.5 glass glass-hover rounded-full text-sm text-arc light:text-indigo-600 font-medium cursor-pointer light:shadow-sm"
+                        className="group flex items-center gap-2 px-5 py-2.5 bg-white border border-neutral-200 hover:border-neutral-400 rounded-full text-sm text-[#141414] font-medium cursor-pointer shadow-sm"
                         whileHover={{ scale: 1.05, y: -3 }}
                         whileTap={{ scale: 0.95 }}
                     >
@@ -104,9 +106,9 @@ const Footer = () => {
                 </div>
 
                 {/* Copyright */}
-                <div className="pt-8 border-t border-white/10 light:border-slate-200 text-center">
-                    <p className="text-secondary text-sm flex items-center justify-center gap-2">
-                        © {currentYear} Created by <span className="text-arc font-semibold">Ansh Patel</span>
+                <div className="pt-8 border-t border-neutral-200 text-center">
+                    <p className="text-neutral-600 text-sm flex items-center justify-center gap-2">
+                        © {currentYear} Created by <span className="text-[#141414] font-semibold">Ansh Patel</span>
                     </p>
                 </div>
             </div>

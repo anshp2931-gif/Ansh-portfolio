@@ -228,7 +228,7 @@ const Hero = () => {
                             </motion.div>
                             <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
                                 <a
-                                    href="https://drive.google.com/file/d/1Bfx1FGKSZ4_r5c3B28ntVoY3y2s4gdTn/view?usp=sharing"
+                                    href="https://drive.google.com/file/d/1fCcBY8l-1HdGgE3rEf-8IIy_OfCFEFlR/view?usp=sharing"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="btn-outline"

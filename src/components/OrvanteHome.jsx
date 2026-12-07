@@ -53,16 +53,17 @@ const OrvanteHome = () => {
     const trustPanelRef = useRef(null);
     const navRef = useRef(null);
     const btnRefs = useRef([]);
+    const wordRefs = useRef([]);
 
     const [activeIdx, setActiveIdx] = useState(0);
     const [hoverIdx, setHoverIdx] = useState(null);
     const [sliderStyle, setSliderStyle] = useState({ left: 4, width: 72 });
-    const [wordProgress, setWordProgress] = useState(0);
     const [trustVisible, setTrustVisible] = useState(false);
     const [feedIdx, setFeedIdx] = useState(0);
     const [feedPaused, setFeedPaused] = useState(false);
     const [hackIdx, setHackIdx] = useState(0);
     const [hackPaused, setHackPaused] = useState(false);
+    const [now, setNow] = useState(() => new Date());
 
     // Count-up numbers
     const [projectsCount, setProjectsCount] = useState(0);
@@ -101,6 +102,12 @@ const OrvanteHome = () => {
         return () => clearInterval(timer);
     }, [hackPaused]);
 
+    // Live clock for Gandhinagar / IN date & time
+    useEffect(() => {
+        const timer = setInterval(() => setNow(new Date()), 1000);
+        return () => clearInterval(timer);
+    }, []);
+
     // Update sliding black pill on nav (also on resize)
     useEffect(() => {
         const updateSlider = () => {
@@ -137,28 +144,55 @@ const OrvanteHome = () => {
         return () => cancelAnimationFrame(raf);
     }, []);
 
-    // Scroll parallax (0.12x) + Statement word fill
+    // Scroll parallax (0.12x) + Statement word fill (rAF-throttled, zero React re-renders)
     useEffect(() => {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const applyWordFill = (progress) => {
+            const words = wordRefs.current;
+            const total = words.length || 1;
+            const edge = 3 / total;
+            for (let i = 0; i < total; i++) {
+                const span = words[i];
+                if (!span) continue;
+                const wordThreshold = i / total;
+                const fill = Math.max(0, Math.min(1, (progress - wordThreshold + edge) / edge));
+                const channel = Math.round(111 + (244 - 111) * fill);
+                span.style.color = `rgb(${channel}, ${channel}, ${channel})`;
+            }
+        };
+
         if (reduced) {
-            setWordProgress(1);
+            applyWordFill(1);
             return;
         }
-        const onScroll = () => {
+
+        let rafId = 0;
+        const update = () => {
+            rafId = 0;
             const y = window.scrollY;
-            if (heroPhotoRef.current && window.innerWidth > 760) {
+            if (heroPhotoRef.current && window.innerWidth > 760 && y < 1100) {
                 heroPhotoRef.current.style.transform = `translate3d(0, ${y * 0.12}px, 0)`;
             }
             if (statementSecRef.current) {
                 const rect = statementSecRef.current.getBoundingClientRect();
                 const vh = window.innerHeight;
-                const raw = (vh * 0.78 - rect.top) / (rect.height * 0.65);
-                setWordProgress(Math.max(0, Math.min(1, raw)));
+                if (rect.top < vh * 1.1 && rect.bottom > -100) {
+                    const raw = (vh * 0.78 - rect.top) / (rect.height * 0.65);
+                    applyWordFill(Math.max(0, Math.min(1, raw)));
+                }
             }
         };
-        onScroll();
+
+        const onScroll = () => {
+            if (!rafId) rafId = requestAnimationFrame(update);
+        };
+
+        update();
         window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            if (rafId) cancelAnimationFrame(rafId);
+        };
     }, []);
 
     // Trust panel IntersectionObserver (counters + avatars)
@@ -246,10 +280,14 @@ const OrvanteHome = () => {
                         </button>
                     </div>
 
-                    {/* Top Right Date */}
+                    {/* Top Right Live Date & Time */}
                     <div className="orv-date">
                         Gandhinagar / IN
-                        <span>05 Dec 2026</span>
+                        <span>
+                            {now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                            {' · '}
+                            {now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}
+                        </span>
                     </div>
 
                     {/* Title */}
@@ -271,14 +309,16 @@ const OrvanteHome = () => {
                     <p className="orv-about-copy">
                         Full Stack Developer &amp; AI Integrator building fast, scalable web apps that stand out.
                     </p>
-                    <button
-                        type="button"
-                        onClick={() => scrollTo('contact')}
+                    <a
+                        href="https://drive.google.com/file/d/1fCcBY8l-1HdGgE3rEf-8IIy_OfCFEFlR/view?usp=sharing"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="orv-book-btn orv-lift-btn"
+                        style={{ textDecoration: 'none' }}
                     >
-                        <span>Book A Call</span>
+                        <span>Resume</span>
                         <span>↗</span>
-                    </button>
+                    </a>
 
                     {/* Center Hero Photo + Wordmarks */}
                     <div className="orv-hero-photo-stage">
@@ -417,21 +457,18 @@ const OrvanteHome = () => {
             {/* ── SECTION 2: STATEMENT ── */}
             <section id="statement" ref={statementSecRef} className="orv-statement-sec">
                 <p className="orv-statement">
-                    {allWords.map((word, i) => {
-                        const wordThreshold = i / totalWords;
-                        const edge = 3 / totalWords;
-                        const fill = Math.max(0, Math.min(1, (wordProgress - wordThreshold + edge) / edge));
-                        const channel = Math.round(111 + (244 - 111) * fill);
-                        return (
-                            <span
-                                key={`${word}-${i}`}
-                                className="orv-word"
-                                style={{ color: `rgb(${channel}, ${channel}, ${channel})` }}
-                            >
-                                {word}&nbsp;
-                            </span>
-                        );
-                    })}
+                    {allWords.map((word, i) => (
+                        <span
+                            key={`${word}-${i}`}
+                            ref={(el) => {
+                                wordRefs.current[i] = el;
+                            }}
+                            className="orv-word"
+                            style={{ color: 'rgb(111, 111, 111)' }}
+                        >
+                            {word}&nbsp;
+                        </span>
+                    ))}
                 </p>
 
                 <p className="orv-subline">

@@ -9,8 +9,8 @@ const prerenderedRoot = `<div id="root">
       <main style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
         <header id="home">
           <img src="https://anshpatel.cv/ansh.png" alt="Ansh Patel — Full Stack Developer &amp; AI Integrator" width="400" height="400" />
-          <h1>Ansh Patel — Full Stack Developer &amp; AI Integrator</h1>
-          <p>Portfolio of <strong>Ansh Patel</strong>, Full Stack (MERN) Developer, AI Integrator &amp; UI/UX Designer from Gandhinagar, Gujarat, India. B.Tech CSE student at Swami Narayan University and 3x Hackathon Winner.</p>
+          <h1>Ansh Patel Portfolio — Full Stack Developer &amp; AI Integrator</h1>
+          <p>Official portfolio of <strong>Ansh Patel</strong> (anshpatel.cv), Full Stack (MERN) Developer, AI Integrator &amp; UI/UX Designer from Gandhinagar, Gujarat, India. B.Tech CSE student at Swami Narayan University and 3rd Place Winner at HackSprint.</p>
           <nav aria-label="Primary Links">
             <a href="https://github.com/anshp2931-gif">GitHub</a> |
             <a href="https://www.linkedin.com/in/ansh-patel-059b1b399/">LinkedIn</a> |
@@ -41,6 +41,8 @@ const prerenderedRoot = `<div id="root">
         <section id="projects">
           <h2>Featured Projects</h2>
           <ul>
+            <li><strong>DineGrid</strong> — Full-stack MERN restaurant reservation and dining management platform.</li>
+            <li><strong>Steam Data Analytics</strong> — Full-stack gaming telemetry explorer and price analytics dashboard.</li>
             <li><strong>Adidas Website Clone</strong> — Responsive e-commerce landing page built with React JS and Tailwind CSS.</li>
             <li><strong>Sony Clone</strong> — Electronics product showcase with clean typography and responsive layout.</li>
             <li><strong>Rare Planet Clone</strong> — Interactive plant and lifestyle storefront built with HTML, CSS, and UI/UX focus.</li>

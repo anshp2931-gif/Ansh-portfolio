@@ -1,7 +1,7 @@
 export const seoConfig = {
     home: {
-        title: "Ansh Patel | Full Stack Developer & AI Integrator",
-        description: "Portfolio of Ansh Patel, a Full Stack Developer specializing in high-performance web applications, AI integrations, and cinematic UI/UX design."
+        title: "Ansh Patel Portfolio | Full Stack Developer & AI Integrator",
+        description: "Official portfolio of Ansh Patel — Full Stack (MERN) Developer specializing in React, Node.js, AI integrations, and modern web applications."
     },
     about: {
         title: "About Me | Ansh Patel",

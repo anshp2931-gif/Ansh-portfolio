@@ -282,8 +282,8 @@ const Projects = () => {
           )
         );
       } else {
-        const w = Math.max(window.innerWidth - 40, 260);
-        const finalH = w / 1.85;
+        const w = Math.max(window.innerWidth - 32, 260);
+        const finalH = w / 2.25;
         list.push(
           pill.animate(
             [

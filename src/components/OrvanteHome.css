@@ -777,7 +777,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: calc(10 * var(--u));
+    gap: 8px;
     width: 100%;
   }
 
@@ -786,21 +786,33 @@
     position: relative;
     left: auto;
     top: auto;
-    height: calc(42 * var(--u));
-    padding: calc(3 * var(--u));
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    height: 38px;
+    padding: 3px;
+    justify-content: space-between;
+  }
+
+  .orv-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .orv-nav-btn {
-    height: calc(36 * var(--u));
-    padding: 0 calc(12 * var(--u));
-    font-size: max(12px, calc(12 * var(--u)));
+    height: 32px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    flex-shrink: 0;
   }
 
   .orv-contact-btn {
-    width: calc(40 * var(--u));
-    height: calc(40 * var(--u));
-    min-width: 40px;
-    min-height: 40px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
     padding: 0;
     flex-shrink: 0;
   }
@@ -973,6 +985,13 @@
 @media (max-width: 760px) {
   .orv-root {
     --u: calc(100vw / 390);
+  }
+}
+
+@media (max-width: 440px) {
+  .orv-nav-btn {
+    padding: 0 7px;
+    font-size: 10.5px;
   }
 }
 

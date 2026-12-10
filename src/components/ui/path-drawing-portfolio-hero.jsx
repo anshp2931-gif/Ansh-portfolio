@@ -113,54 +113,15 @@ export function SvgPathDrawingTextAnimation({
   const gradientId = `pathGradient-${reactId}`;
   const svgRef = useRef(null);
   const textRef = useRef(null);
-  const [dashLength, setDashLength] = useState(0);
-  const reduceMotion = useReducedMotion();
   const display = (text || "").trim();
-
-  useEffect(() => {
-    if (!display || reduceMotion) return;
-    const svg = svgRef.current;
-    if (!svg) return;
-
-    let cancelled = false;
-    const fallbackDash = () => {
-      const el = textRef.current;
-      const computed = el ? el.getComputedTextLength() : 0;
-      const base = computed > 10 ? computed : display.length * fontSize * 0.65;
-      return Math.max(480, Math.ceil(base * 2.8));
-    };
-
-    const run = async () => {
-      try {
-        await document.fonts.ready;
-        if (cancelled || !svgRef.current) return;
-        const dash = await Promise.race([
-          measureExactDashLength(svgRef.current),
-          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 300)),
-        ]);
-        if (!cancelled) setDashLength(Math.max(320, Number(dash) || fallbackDash()));
-      } catch {
-        if (!cancelled) setDashLength(fallbackDash());
-      }
-    };
-
-    void run();
-    return () => {
-      cancelled = true;
-    };
-  }, [display, fontSize, viewBoxWidth, strokeWidth, reduceMotion]);
 
   useLayoutEffect(() => {
     const el = textRef.current;
-    if (!el) return;
-    if (reduceMotion) {
-      el.style.strokeDashoffset = "0";
-      el.style.strokeDasharray = "none";
-      onDrawProgress?.(1);
-      onDrawComplete?.();
-      return;
-    }
-    if (dashLength <= 0) return;
+    if (!el || !display) return;
+
+    const computed = el.getComputedTextLength();
+    const base = computed > 10 ? computed : display.length * fontSize * 0.65;
+    const dashLength = Math.max(960, Math.ceil(base * 2.8));
 
     el.style.strokeDasharray = `${dashLength} ${dashLength}`;
     el.style.strokeDashoffset = String(dashLength);
@@ -191,11 +152,9 @@ export function SvgPathDrawingTextAnimation({
 
     raf = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(raf);
-  }, [dashLength, durationSec, loop, reduceMotion, onDrawProgress, onDrawComplete]);
+  }, [display, fontSize, durationSec, loop, onDrawProgress, onDrawComplete]);
 
   if (!display) return null;
-
-  const ready = dashLength > 0 || Boolean(reduceMotion);
 
   return (
     <div
@@ -212,7 +171,6 @@ export function SvgPathDrawingTextAnimation({
         className="h-auto w-full max-w-full"
         role="img"
         aria-label={display}
-        style={{ visibility: ready ? "visible" : "hidden" }}
       >
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">

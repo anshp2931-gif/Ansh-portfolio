@@ -32,23 +32,13 @@ const Preloader = ({ onComplete }) => {
     }, []);
 
     useEffect(() => {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced) {
-            setProgress(100);
-            const quick = setTimeout(() => {
-                setExiting(true);
-                setTimeout(() => onComplete?.(), 150);
-            }, 250);
-            return () => clearTimeout(quick);
-        }
-
         // Hard fallback safety timer so the preloader can never get stuck
         const safetyTimer = setTimeout(() => {
             triggerExit();
-        }, 4800);
+        }, 4200);
 
         return () => clearTimeout(safetyTimer);
-    }, [onComplete, triggerExit]);
+    }, [triggerExit]);
 
     return (
         <div

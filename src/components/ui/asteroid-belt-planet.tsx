@@ -60,6 +60,8 @@ export type AsteroidBeltPlanetProps = {
   startSelector?: string
   /** Target opacity when visible (default 1) */
   visibleOpacity?: number
+  /** Whether to freeze animation when prefers-reduced-motion is set (default true) */
+  respectReducedMotion?: boolean
   children?: React.ReactNode
   className?: string
   "aria-label"?: string
@@ -1472,6 +1474,7 @@ export default function AsteroidBeltPlanet({
   scrollSpin = false,
   startSelector,
   visibleOpacity = 1,
+  respectReducedMotion = true,
   children,
   className = "",
   "aria-label": ariaLabel = "A cratered planet with a belt of asteroids revolving around it",
@@ -1517,7 +1520,7 @@ export default function AsteroidBeltPlanet({
     renderer.setPixelRatio(1)
     renderer.autoClear = !transparent
     const built = buildScene(renderer, paramsRef.current, paramsRef)
-    const still = fixedTime !== undefined || reduced
+    const still = fixedTime !== undefined || (respectReducedMotion && reduced)
 
     let quality = 1
     let width = 1
@@ -1699,10 +1702,10 @@ export default function AsteroidBeltPlanet({
         const curY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0
         const dy = curY - lastScrollY
         lastScrollY = curY
-        scrollOrbitTarget += dy * 0.025
-        scrollRollTarget = curY * 0.05
-        scrollOrbit = approach(scrollOrbit, scrollOrbitTarget, dt, 7)
-        scrollRoll = approach(scrollRoll, scrollRollTarget, dt, 7)
+        scrollOrbitTarget += dy * 0.04
+        scrollRollTarget = curY * 0.075
+        scrollOrbit = approach(scrollOrbit, scrollOrbitTarget, dt, 8)
+        scrollRoll = approach(scrollRoll, scrollRollTarget, dt, 8)
       }
       built.step(dt, cssW, cssH)
       const hit = shatter ? built.rockCircle(cssW, cssH) : null
@@ -1774,7 +1777,7 @@ export default function AsteroidBeltPlanet({
       renderer.dispose()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [interactive, shatter, reform, reduced, renderScale, generation, key, transparent, scrollSpin, startSelector, visibleOpacity, fixedTime === undefined])
+  }, [interactive, shatter, reform, reduced, respectReducedMotion, renderScale, generation, key, transparent, scrollSpin, startSelector, visibleOpacity, fixedTime === undefined])
 
   const [ir, ig, ib] = hexToRgb(P.ink).map((v) => Math.round(v * 255))
   const cssHeight = typeof height === "number" ? height + "px" : height

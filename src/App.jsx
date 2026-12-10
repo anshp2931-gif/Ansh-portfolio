@@ -169,6 +169,7 @@ function App() {
             height="100vh"
             transparent
             scrollSpin
+            respectReducedMotion={false}
             startSelector="#statement"
             visibleOpacity={0.26}
             interactive={false}

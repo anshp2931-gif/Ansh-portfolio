@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
+import { ArrowUpRight } from 'lucide-react';
 import codinggitaImg from '../assets/codinggita.jpg';
 import groupImg from '../assets/group.jpg';
 import thirdpriceImg from '../assets/thirdprice.jpg';
@@ -18,12 +19,12 @@ const navLinks = [
 ];
 
 const techMarks = [
-    { name: 'React',   glyph: '⚛' },
-    { name: 'Node',    glyph: '◈' },
-    { name: 'Mongo',   glyph: '◆' },
-    { name: 'Express', glyph: '▣' },
-    { name: 'Tailw.',  glyph: '≈' },
-    { name: 'AI',      glyph: '✦' },
+    { name: 'React',   glyph: '01' },
+    { name: 'Node',    glyph: '02' },
+    { name: 'Mongo',   glyph: '03' },
+    { name: 'Express', glyph: '04' },
+    { name: 'Tailw.',  glyph: '05' },
+    { name: 'AI',      glyph: '06' },
 ];
 
 const statementLines = [
@@ -289,12 +290,12 @@ const OrvanteHome = () => {
 
                         <button
                             type="button"
-                            onClick={() => scrollTo('contact')}
+                            onClick={() => scrollTo('contact', '/contact')}
                             className="orv-contact-btn"
                             aria-label="Contact Ansh Patel"
                         >
                             <span className="orv-contact-btn-text">Contact Us</span>
-                            <span>↗</span>
+                            <ArrowUpRight className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
                         </button>
                     </div>
 
@@ -335,7 +336,7 @@ const OrvanteHome = () => {
                         style={{ textDecoration: 'none' }}
                     >
                         <span>Resume</span>
-                        <span>↗</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" aria-hidden="true" />
                     </a>
 
                     {/* Center Hero Photo + Wordmarks */}
@@ -387,11 +388,11 @@ const OrvanteHome = () => {
                             </div>
                             <button
                                 type="button"
-                                onClick={() => scrollTo('projects')}
+                                onClick={() => scrollTo('projects', '/projects')}
                                 className="orv-mini-white-btn"
                             >
                                 <span>View Projects</span>
-                                <span>↗</span>
+                                <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" aria-hidden="true" />
                             </button>
                         </div>
 
@@ -443,7 +444,9 @@ const OrvanteHome = () => {
                                     style={{ opacity: hackIdx === i ? 1 : 0 }}
                                 />
                             ))}
-                            <div className="orv-outnow-arrow">↗</div>
+                            <div className="orv-outnow-arrow" aria-hidden="true">
+                                <ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+                            </div>
                             <div className="orv-outnow-progress-track">
                                 <div className="orv-outnow-progress-fill" />
                             </div>

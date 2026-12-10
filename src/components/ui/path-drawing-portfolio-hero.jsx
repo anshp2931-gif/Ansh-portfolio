@@ -123,17 +123,24 @@ export function SvgPathDrawingTextAnimation({
     if (!svg) return;
 
     let cancelled = false;
+    const fallbackDash = () => {
+      const el = textRef.current;
+      const computed = el ? el.getComputedTextLength() : 0;
+      const base = computed > 10 ? computed : display.length * fontSize * 0.65;
+      return Math.max(480, Math.ceil(base * 2.8));
+    };
+
     const run = async () => {
       try {
         await document.fonts.ready;
         if (cancelled || !svgRef.current) return;
-        const dash = await measureExactDashLength(svgRef.current);
-        if (!cancelled) setDashLength(dash);
+        const dash = await Promise.race([
+          measureExactDashLength(svgRef.current),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 300)),
+        ]);
+        if (!cancelled) setDashLength(Math.max(320, Number(dash) || fallbackDash()));
       } catch {
-        const el = textRef.current;
-        if (!el || cancelled) return;
-        const width = el.getComputedTextLength() || display.length * fontSize * 0.62;
-        setDashLength(Math.max(1, Math.ceil(width * 1.15)));
+        if (!cancelled) setDashLength(fallbackDash());
       }
     };
 

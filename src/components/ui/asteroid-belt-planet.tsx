@@ -1567,6 +1567,7 @@ export default function AsteroidBeltPlanet({
       pastStart = el ? el.getBoundingClientRect().top <= window.innerHeight * 0.85 : false
       root.style.opacity = pastStart ? String(visibleOpacity) : "0"
       window.addEventListener("scroll", syncStartGate, { passive: true })
+      window.addEventListener("touchmove", syncStartGate, { passive: true })
     }
 
     const draw = () => {
@@ -1660,11 +1661,13 @@ export default function AsteroidBeltPlanet({
         raf = requestAnimationFrame(frame)
       }
     }
-    const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting
-      wake()
-    })
-    io.observe(root)
+    const io = scrollSpin
+      ? null
+      : new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting
+          wake()
+        })
+    if (io) io.observe(root)
     const onVisibility = () => {
       if (document.hidden) {
         cancelAnimationFrame(raf)
@@ -1693,11 +1696,11 @@ export default function AsteroidBeltPlanet({
       fling = approach(fling, 0, dt, drag ? 0.6 : 0.8)
       if (!drag) tiltOffset = approach(tiltOffset, 0, dt, 0.9)
       if (scrollSpin) {
-        const curY = window.scrollY || document.documentElement.scrollTop || 0
+        const curY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0
         const dy = curY - lastScrollY
         lastScrollY = curY
-        scrollOrbitTarget += dy * 0.022
-        scrollRollTarget = curY * 0.045
+        scrollOrbitTarget += dy * 0.025
+        scrollRollTarget = curY * 0.05
         scrollOrbit = approach(scrollOrbit, scrollOrbitTarget, dt, 7)
         scrollRoll = approach(scrollRoll, scrollRollTarget, dt, 7)
       }
@@ -1750,9 +1753,12 @@ export default function AsteroidBeltPlanet({
       cancelAnimationFrame(raf)
       repaintRef.current = () => {}
       observer.disconnect()
-      io.disconnect()
+      if (io) io.disconnect()
       document.removeEventListener("visibilitychange", onVisibility)
-      if (startSelector) window.removeEventListener("scroll", syncStartGate)
+      if (startSelector) {
+        window.removeEventListener("scroll", syncStartGate)
+        window.removeEventListener("touchmove", syncStartGate)
+      }
       if (interactive) {
         root.removeEventListener("pointermove", onMove)
         root.removeEventListener("pointerleave", onLeave)

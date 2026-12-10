@@ -11,15 +11,18 @@ const Preloader = ({ onComplete }) => {
     const [progress, setProgress] = useState(0);
     const [exiting, setExiting] = useState(false);
     const finishedRef = useRef(false);
+    const mountedAtRef = useRef(Date.now());
 
     const triggerExit = useCallback(() => {
         if (finishedRef.current) return;
         finishedRef.current = true;
         setProgress(100);
+        const elapsed = Date.now() - mountedAtRef.current;
+        const minHold = Math.max(0, 1850 - elapsed);
         setTimeout(() => {
             setExiting(true);
-            setTimeout(() => onComplete?.(), 450);
-        }, 320);
+            setTimeout(() => onComplete?.(), 420);
+        }, minHold + 280);
     }, [onComplete]);
 
     const handleDrawProgress = useCallback((ratio) => {

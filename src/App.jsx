@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useMemo, lazy, Suspense } from 'react';
+import { useEffect, useState, useCallback, useMemo, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ReactLenis, useLenis } from 'lenis/react';
@@ -115,6 +115,7 @@ function App() {
   const location = useLocation();
   const lenis = useLenis();
   const [showPreloader, setShowPreloader] = useState(true);
+  const handlePreloaderComplete = useCallback(() => setShowPreloader(false), []);
 
   useEffect(() => {
     if (showPreloader) return;
@@ -157,7 +158,7 @@ function App() {
       <SeoHead pathname={location.pathname} showPreloader={showPreloader} />
 
       {showPreloader && (
-        <Preloader onComplete={() => setShowPreloader(false)} />
+        <Preloader onComplete={handlePreloaderComplete} />
       )}
       <ReactLenis root options={LENIS_OPTIONS}>
     <div className="relative min-h-screen">

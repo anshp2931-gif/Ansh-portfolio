@@ -113,6 +113,10 @@ export function SvgPathDrawingTextAnimation({
   const gradientId = `pathGradient-${reactId}`;
   const svgRef = useRef(null);
   const textRef = useRef(null);
+  const onProgressRef = useRef(onDrawProgress);
+  const onCompleteRef = useRef(onDrawComplete);
+  onProgressRef.current = onDrawProgress;
+  onCompleteRef.current = onDrawComplete;
   const display = (text || "").trim();
 
   useLayoutEffect(() => {
@@ -139,20 +143,20 @@ export function SvgPathDrawingTextAnimation({
       if (offset <= 0) {
         if (!loop) {
           el.style.strokeDashoffset = "0";
-          onDrawProgress?.(1);
-          onDrawComplete?.();
+          onProgressRef.current?.(1);
+          onCompleteRef.current?.();
           return;
         }
         offset = dashLength;
       }
       el.style.strokeDashoffset = String(offset);
-      onDrawProgress?.(Math.min(1, Math.max(0, 1 - offset / dashLength)));
+      onProgressRef.current?.(Math.min(1, Math.max(0, 1 - offset / dashLength)));
       raf = window.requestAnimationFrame(tick);
     };
 
     raf = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(raf);
-  }, [display, fontSize, durationSec, loop, onDrawProgress, onDrawComplete]);
+  }, [display, fontSize, durationSec, loop]);
 
   if (!display) return null;
 

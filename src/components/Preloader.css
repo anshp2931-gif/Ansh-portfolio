@@ -1,6 +1,9 @@
 .ansh-preloader {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
   z-index: 9999;
   background: linear-gradient(180deg, #ffffff 0%, #efefef 100%);
   display: flex;
@@ -114,7 +117,8 @@
 
 .ansh-counter {
   position: absolute;
-  bottom: clamp(28px, 6vh, 52px);
+  bottom: max(28px, calc(env(safe-area-inset-bottom, 16px) + 18px));
+  z-index: 20;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: clamp(13px, 1.4vw, 16px);
   font-weight: 500;

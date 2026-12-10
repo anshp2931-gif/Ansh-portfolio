@@ -9,6 +9,7 @@ import './index.css';
 
 // Code-split below-the-fold sections for faster initial load
 const ParticleBackground = lazy(() => import('./components/ParticleBackground'));
+const AsteroidBeltPlanet = lazy(() => import('./components/ui/asteroid-belt-planet'));
 const CustomCursor = lazy(() => import('./components/CustomCursor'));
 import About from './components/About';
 const Skills = lazy(() => import('./components/Skills'));
@@ -99,6 +100,17 @@ const LENIS_OPTIONS = {
   infinite: false,
 };
 
+const BELT_BG_PARAMS = {
+  ink: '#52525b',
+  background: '#f4f4f5',
+  center: [0.55, 0.5],
+  size: 0.92,
+  rocks: 2600,
+  dust: 0.5,
+  stars: 0.35,
+  speed: 0.7,
+};
+
 function App() {
   const location = useLocation();
   const lenis = useLenis();
@@ -149,6 +161,21 @@ function App() {
       )}
       <ReactLenis root options={LENIS_OPTIONS}>
     <div className="relative min-h-screen">
+      {/* Low-transparency Asteroid Belt Planet Background (spins round & round on scroll) */}
+      <div className="fixed inset-0 z-20 pointer-events-none opacity-[0.14]" aria-hidden="true">
+        <Suspense fallback={null}>
+          <AsteroidBeltPlanet
+            height="100vh"
+            transparent
+            scrollSpin
+            interactive={false}
+            shatter={false}
+            renderScale={0.75}
+            params={BELT_BG_PARAMS}
+          />
+        </Suspense>
+      </div>
+
       {/* Background Interactive Layer */}
       <Suspense fallback={null}>
         <ParticleBackground />

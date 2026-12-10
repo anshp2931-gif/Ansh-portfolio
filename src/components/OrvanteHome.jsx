@@ -27,11 +27,12 @@ const techMarks = [
 ];
 
 const statementLines = [
-    'I believe the strongest products are',
-    'built through clean architecture, not just',
-    'aesthetics. Every application is engineered',
-    'to load fast, scale smoothly, and',
-    'create lasting user impact.',
+    'I build digital experiences where',
+    'thoughtful engineering meets purposeful',
+    'design. Every product is crafted with',
+    'clean architecture, performance, and',
+    'scalability at its core — turning ideas',
+    'into reliable solutions that make a lasting impact.',
 ];
 
 const avatarShots = [

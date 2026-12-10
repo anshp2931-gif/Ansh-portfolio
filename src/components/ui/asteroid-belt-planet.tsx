@@ -56,6 +56,10 @@ export type AsteroidBeltPlanetProps = {
   transparent?: boolean
   /** Spin the planet and belt faster ("round and round") in sync with page scroll */
   scrollSpin?: boolean
+  /** Optional CSS selector (e.g. "#statement"): hidden & paused above it, visible from it onwards */
+  startSelector?: string
+  /** Target opacity when visible (default 1) */
+  visibleOpacity?: number
   children?: React.ReactNode
   className?: string
   "aria-label"?: string
@@ -752,8 +756,8 @@ function glyphPoints(el: HTMLElement, origin: { left: number; top: number }, bud
 }
 
 const FOV = 28
-const BAKE_W = 1536
-const BAKE_H = 768
+const BAKE_W = 512
+const BAKE_H = 256
 
 function buildKey(p: BeltPlanetParams) {
   return [p.seed, p.rocks, p.rockSize, p.dust, p.beltInner, p.beltOuter, p.thickness, p.stars, p.craters, p.maria].join("|")
@@ -847,7 +851,7 @@ function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRe
     uBeltShadow: { value: P.beltShadow },
     uRot: { value: new THREE.Matrix3() },
   })
-  const planetGeo = keep(new THREE.SphereGeometry(1, 192, 128))
+  const planetGeo = keep(new THREE.SphereGeometry(1, 64, 48))
   const axis = new THREE.Group()
   axis.rotation.set(-0.25, 0, 0.38)
   const planet = new THREE.Mesh(planetGeo, planetMat)
@@ -1007,7 +1011,7 @@ function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRe
     scene.add(pts)
   }
 
-  const sceneTarget = keep(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }))
+  const sceneTarget = keep(new THREE.WebGLRenderTarget(4, 4, { type: THREE.UnsignedByteType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }))
   const postMat = keep(
     new THREE.ShaderMaterial({
       uniforms: {
@@ -1466,6 +1470,8 @@ export default function AsteroidBeltPlanet({
   renderScale = 1,
   transparent = false,
   scrollSpin = false,
+  startSelector,
+  visibleOpacity = 1,
   children,
   className = "",
   "aria-label": ariaLabel = "A cratered planet with a belt of asteroids revolving around it",
@@ -1539,22 +1545,28 @@ export default function AsteroidBeltPlanet({
     let drag: { id: number; x: number; y: number; rock: boolean; t: number } | null = null
     const broken = new Map<HTMLElement, number>()
 
-    // Scroll-driven round-and-round rotation
-    let lastScrollY = window.scrollY
+    // Scroll-driven round-and-round rotation (works on all desktop & mobile devices)
+    let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0
     let scrollRoll = 0
-    let scrollRollTarget = 0
+    let scrollRollTarget = lastScrollY * 0.045
     let scrollOrbitTarget = 0
     let scrollOrbit = 0
-    const onScroll = () => {
-      if (!scrollSpin) return
-      const cur = window.scrollY
-      const dy = cur - lastScrollY
-      lastScrollY = cur
-      scrollOrbitTarget += dy * 0.015
-      scrollRollTarget = cur * 0.035
+    let pastStart = !startSelector
+    const syncStartGate = () => {
+      if (!startSelector) return
+      const el = document.querySelector(startSelector)
+      const active = el ? el.getBoundingClientRect().top <= window.innerHeight * 0.85 : true
+      if (active !== pastStart) {
+        pastStart = active
+        root.style.opacity = active ? String(visibleOpacity) : "0"
+        if (active) wake()
+      }
     }
-    if (scrollSpin) {
-      window.addEventListener("scroll", onScroll, { passive: true })
+    if (startSelector) {
+      const el = document.querySelector(startSelector)
+      pastStart = el ? el.getBoundingClientRect().top <= window.innerHeight * 0.85 : false
+      root.style.opacity = pastStart ? String(visibleOpacity) : "0"
+      window.addEventListener("scroll", syncStartGate, { passive: true })
     }
 
     const draw = () => {
@@ -1641,7 +1653,7 @@ export default function AsteroidBeltPlanet({
     canvas.addEventListener("webglcontextrestored", onRestored)
 
     let onScreen = true
-    const running = () => onScreen && !document.hidden && !still
+    const running = () => onScreen && pastStart && !document.hidden && !still
     const wake = () => {
       if (running() && !raf) {
         last = performance.now()
@@ -1662,11 +1674,17 @@ export default function AsteroidBeltPlanet({
     document.addEventListener("visibilitychange", onVisibility)
 
     let last = performance.now()
+    let lastRender = 0
     let slowFrames = 0
     let sampled = 0
     const frame = (now: number) => {
       raf = 0
       if (!running()) return
+      if (!interactive && now - lastRender < 32) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
+      lastRender = now
       const raw = now - last
       const dt = Math.min(raw / 1000, 0.05)
       last = now
@@ -1675,8 +1693,13 @@ export default function AsteroidBeltPlanet({
       fling = approach(fling, 0, dt, drag ? 0.6 : 0.8)
       if (!drag) tiltOffset = approach(tiltOffset, 0, dt, 0.9)
       if (scrollSpin) {
-        scrollOrbit = approach(scrollOrbit, scrollOrbitTarget, dt, 6)
-        scrollRoll = approach(scrollRoll, scrollRollTarget, dt, 6)
+        const curY = window.scrollY || document.documentElement.scrollTop || 0
+        const dy = curY - lastScrollY
+        lastScrollY = curY
+        scrollOrbitTarget += dy * 0.022
+        scrollRollTarget = curY * 0.045
+        scrollOrbit = approach(scrollOrbit, scrollOrbitTarget, dt, 7)
+        scrollRoll = approach(scrollRoll, scrollRollTarget, dt, 7)
       }
       built.step(dt, cssW, cssH)
       const hit = shatter ? built.rockCircle(cssW, cssH) : null
@@ -1729,7 +1752,7 @@ export default function AsteroidBeltPlanet({
       observer.disconnect()
       io.disconnect()
       document.removeEventListener("visibilitychange", onVisibility)
-      if (scrollSpin) window.removeEventListener("scroll", onScroll)
+      if (startSelector) window.removeEventListener("scroll", syncStartGate)
       if (interactive) {
         root.removeEventListener("pointermove", onMove)
         root.removeEventListener("pointerleave", onLeave)
@@ -1745,7 +1768,7 @@ export default function AsteroidBeltPlanet({
       renderer.dispose()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [interactive, shatter, reform, reduced, renderScale, generation, key, transparent, scrollSpin, fixedTime === undefined])
+  }, [interactive, shatter, reform, reduced, renderScale, generation, key, transparent, scrollSpin, startSelector, visibleOpacity, fixedTime === undefined])
 
   const [ir, ig, ib] = hexToRgb(P.ink).map((v) => Math.round(v * 255))
   const cssHeight = typeof height === "number" ? height + "px" : height
@@ -1753,9 +1776,10 @@ export default function AsteroidBeltPlanet({
   return (
     <section
       ref={rootRef}
-      className={"relative isolate w-full overflow-hidden " + className}
+      className={"relative isolate w-full overflow-hidden transition-opacity duration-700 " + className}
       style={{
         height: cssHeight,
+        opacity: startSelector ? 0 : visibleOpacity,
         backgroundColor: transparent ? "transparent" : P.background,
         color: P.ink,
         cursor: interactive && !reduced ? "grab" : undefined,

@@ -65,24 +65,31 @@ const SeoHead = ({ pathname, showPreloader }) => {
     return seoConfig[path] || seoConfig.home;
   }, [pathname, activeSection]);
 
+  const cleanPath = pathname.toLowerCase();
+  const canonicalUrl =
+    cleanPath === '/' || cleanPath === '/home'
+      ? 'https://anshpatel.cv/'
+      : `https://anshpatel.cv${cleanPath}`;
+
   return (
     <Helmet>
       <title>{currentMetadata.title}</title>
       <meta name="description" content={currentMetadata.description} />
-      <meta name="keywords" content="Ansh Patel, Full Stack Developer, AI Integrator, Portfolio, React Developer, Web Developer, UI/UX Designer" />
+      <meta name="keywords" content="Ansh Patel, Ansh Patel portfolio, Ansh Patel developer, Full Stack Developer, AI Integrator, React Developer, Web Developer Gujarat, Gandhinagar developer, Swami Narayan University, HackSprint 3rd Rank, UI UX designer" />
       <meta name="author" content="Ansh Patel" />
       <meta name="theme-color" content="#f4f4f5" />
+      <link rel="canonical" href={canonicalUrl} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://anshpatel.cv/" />
+      <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={currentMetadata.title} />
       <meta property="og:description" content={currentMetadata.description} />
       <meta property="og:image" content="https://anshpatel.cv/ansh.png" />
 
       {/* Twitter */}
       <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content="https://anshpatel.cv/" />
+      <meta property="twitter:url" content={canonicalUrl} />
       <meta property="twitter:title" content={currentMetadata.title} />
       <meta property="twitter:description" content={currentMetadata.description} />
       <meta property="twitter:image" content="https://anshpatel.cv/ansh.png" />

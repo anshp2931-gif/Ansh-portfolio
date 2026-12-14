@@ -15,14 +15,14 @@ const connectHotspots = [
     { label: "Direct Email", value: "anshp2931@gmail.com", href: "mailto:anshp2931@gmail.com" },
     { label: "GitHub", value: "@anshp2931-gif", href: "https://github.com/anshp2931-gif" },
     { label: "LinkedIn", value: "Ansh Patel", href: "https://www.linkedin.com/in/ansh-patel-059b1b399/" },
-    { label: "YouTube", value: "@anshpatel_q4q", href: "https://youtube.com/@anshpatel_q4q" },
+    { label: "YouTube", value: "@anshpatel.23", href: "https://www.youtube.com/@anshpatel.23" },
 ];
 
 const featureLinks = [
     { idx: "01", label: "Email · anshp2931@gmail.com", href: "mailto:anshp2931@gmail.com" },
     { idx: "02", label: "GitHub · anshp2931-gif", href: "https://github.com/anshp2931-gif" },
     { idx: "03", label: "LinkedIn · ansh-patel-059b1b399", href: "https://www.linkedin.com/in/ansh-patel-059b1b399/" },
-    { idx: "04", label: "LeetCode · oQmSnXIgw9", href: "https://leetcode.com/u/oQmSnXIgw9/" },
+    { idx: "04", label: "LeetCode · anshp23", href: "https://leetcode.com/u/anshp23/" },
     { idx: "05", label: "Resume · View PDF", href: "https://drive.google.com/file/d/1fCcBY8l-1HdGgE3rEf-8IIy_OfCFEFlR/view?usp=sharing" },
 ];
 
